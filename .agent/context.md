@@ -37,9 +37,9 @@ There are no automated tests. Before shipping a change:
 ## Current baselines (2026-12-11)
 
 - `index.html` lists 3 projects:
-  1. tellme — News-to-Event Intelligence (external GitHub link, PNG figure)
+  1. tellme — News-to-Event Intelligence (detail page `projects/tellme.html`, GitHub link, PNG figure `assets/tellme-architecture.png`)
   2. Customer Churn Prediction System (external GitHub and MLflow links, PNG figure)
   3. AI Customer Service Agent (detail page `projects/ai-service.html`)
-- `projects/ai-service.html` is the only detail page and the reference implementation of the house style.
-- Unreferenced assets: `assets/customer-churn-architecture.html` (older standalone diagram in a different style) and `assets/stock-mlops.png`.
-- Known stale text: the churn card's figure caption says "Use the Architecture diagram link above", but the card has no such link.
+- Detail pages: `projects/ai-service.html` (the reference implementation of the house style) and `projects/tellme.html`.
+- The tellme diagram's source is `tellme-architecture.html` in the tellme repo, not in this repo.
+- Unreferenced assets: `assets/customer-churn-architecture.html` (older standalone diagram in a different style) `assets/stock-mlops.png` and `assets/news-event-pipeline.png` (the old tellme card image).

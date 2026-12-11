@@ -35,3 +35,11 @@ Append new entries at the bottom: date, decision, why. Entries before 2026-12-11
 ### 2026-12-11 — Project notes live in `.agent/`
 - **Decision:** context, decisions, requirements, style guide and plans live in `.agent/`, imported by `CLAUDE.md`.
 - **Why:** Jekyll skips dot-folders, so these stay out of the published site.
+
+### 2026-12-11 — tellme detail page ships without scores
+- **Decision:** `projects/tellme.html` follows the detail-page template, but its evaluation section shows every judger mean as "not run" and a Status note says no baseline exists yet.
+- **Why:** tellme logs judger scores to Langfuse, but no run has been summarized into a baseline; inventing or estimating numbers would break the honest-results constraint. Fill the table from real runs later.
+
+### 2026-12-11 — tellme page reports latency and attempts, not judger scores
+- **Decision:** the tellme evaluation section shows per-step latency (mean, p95), whole-build time and mean `total_attempts` from the `notebook/langfuse.ipynb` export of 2026-12-07. Judger `overall_score` stays "not run". Supersedes the "ships without scores" entry above for latency and attempts only.
+- **Why:** latency and attempts are real span data with usable counts. The score export mixes all four steps, mixes time windows and prompt versions, and the Gemma judger may grade Gemma's own outputs, so it can't support per-step numbers yet.

@@ -66,11 +66,10 @@
           </ul>
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">Langfuse</span><span class="tag">PostgreSQL</span><span class="tag">Ollama</span><span class="tag">Docker Compose</span></div>
           <div class="project-links">
-            <a href="https://github.com/yeechern10/tellme" target="_blank" rel="noreferrer">GitHub repository ↗</a>
+            <a href="projects/tellme.html">Project details →</a><a href="https://github.com/yeechern10/tellme" target="_blank" rel="noreferrer">GitHub repository ↗</a>
           </div>
         </div>
-        </div>
-        <figure class="visual"><img src="assets/news-event-pipeline.png" alt="Architecture diagram of the news-to-event pipeline, including collection, enrichment, agent grouping, resolution, storage, and background evaluation" loading="lazy"><figcaption>Pipeline architecture · The dashed daily delivery extension is marked as proposed in the source diagram.</figcaption></figure>
+        <figure class="visual"><img src="assets/tellme-architecture.png" alt="Architecture diagram: an Airflow DAG posts daily queries to a FastAPI pipeline that collects articles from a search API, groups them into events, resolves and summarizes events and matches IPTC keywords with LLM agents, stores them in PostgreSQL with pgvector, and sends traces and background judger scores to Langfuse" loading="lazy"><figcaption>System overview · the green path is article grouping into events.</figcaption></figure>
       </article>
 
       <article class="project">
@@ -99,7 +98,7 @@
           <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">MLflow</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">AWS</span></div>
           <div class="project-links"><a href="https://github.com/yeechern10/churn_detection" target="_blank" rel="noreferrer">GitHub repository ↗</a><a href="https://dagshub.com/yeeislazy/churn_detection.mlflow/" target="_blank" rel="noreferrer">MLflow tracking ↗</a></div>
         </div>
-        <figure class="visual"><img src="assets/churn-mlops.png" alt="Architecture diagram showing local model training, model artifact packaging, SageMaker and EC2 deployment, inference, and monitoring" loading="lazy"><figcaption>Reference overview · Use the Architecture diagram link above for the redrawn version.</figcaption></figure>
+        <figure class="visual"><img src="assets/churn-mlops.png" alt="Architecture diagram showing local model training, model artifact packaging, SageMaker and EC2 deployment, inference, and monitoring" loading="lazy"><figcaption>Deployment overview · one trained model, two routes: a SageMaker endpoint or FastAPI on EC2.</figcaption></figure>
       </article>
 
       <article class="project">
