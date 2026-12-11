@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI customer-service agent over the Olist e-commerce dataset: LangGraph, RAG with clause citations, tool calling and a human-in-the-loop simulated refund workflow.">
+  <meta name="theme-color" content="#f5f5f0">
+  <title>AI Customer Service Agent · Yee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f5f0;--ink:#17251f;--muted:#68746d;--soft:#59665d;--line:#d9dfd8;--accent:#477c2a;--link:#2f5f7a;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:Manrope,"DM Sans",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--display);font-weight:800;letter-spacing:-.06em;font-size:24px;text-decoration:none}.brand span{color:#558d38}.nav{display:flex;gap:28px;align-items:center}.nav a{font-size:13px;text-decoration:none;color:#46534b}.nav a:hover{color:#477c2a}.nav .contact-link{border:1px solid var(--ink);padding:10px 15px;border-radius:999px;color:var(--ink)}
+    .eyebrow,.section-kicker,.label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.09em}
+    .hero{padding:80px 0 56px;display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end}.eyebrow{display:flex;align-items:center;gap:10px;color:#59715d}.eyebrow:before{content:"";width:22px;height:1px;background:#719458}.hero h1{font:600 clamp(40px,6vw,74px)/1 var(--display);letter-spacing:-.07em;margin:22px 0 24px}.hero h1 em{font-style:normal;color:#628e45}.hero-copy{font-size:17px;line-height:1.7;color:#57645c;max-width:640px;margin:0}.hero-side{padding:0 0 6px 26px;border-left:1px solid var(--line);font:12px/1.8 var(--mono);color:#647168}.hero-side b{display:block;color:var(--ink);font-weight:500}.hero-side p{margin:0 0 14px}
+    .note{display:flex;gap:12px;padding:16px 18px;border:1px solid var(--line);background:#edf1e9;font-size:13px;line-height:1.65;color:#35443a}.note b{font:11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#567543;white-space:nowrap;padding-top:2px}
+    section{margin:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:22px}.section-kicker{color:#718076;margin-bottom:10px}.section-head h2{font:600 33px/1.1 var(--display);letter-spacing:-.055em;margin:0}.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .slices{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:14px}.slice{background:#fafaf7;border:1px solid var(--line);padding:22px 24px}.slice .label{color:#567543}.slice h3{font:700 20px/1.2 var(--display);letter-spacing:-.04em;margin:12px 0 10px}.slice p{font-size:13px;line-height:1.65;color:#59665d;margin:0}
+    .diagram{border:1px solid var(--line);background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain}.diagram svg{display:block;width:100%;min-width:1100px;height:auto}.diagram + .caption{font:10px/1.5 var(--mono);color:#68776b;margin:10px 0 0}.diagram-gap{height:28px}
+    .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.decision{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.decision b{font:11px var(--mono);color:#758177;text-transform:uppercase;letter-spacing:.06em}.decision h3{font:700 17px/1.3 var(--display);letter-spacing:-.03em;margin:10px 0 8px}.decision p{font-size:13px;line-height:1.65;color:#36443b;margin:0}code{font:12px var(--mono);color:var(--soft)}
+    .result{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:26px}.interp{padding-top:4px;border-top:2px solid var(--accent)}.interp .label{display:block;color:#567543;margin-top:12px}.interp h3{font:700 18px/1.25 var(--display);letter-spacing:-.035em;margin:10px 0 8px}.interp p{font-size:13px;line-height:1.65;color:#59665d;margin:0}.result .evaluation{margin-bottom:0}
+    .evaluation{overflow-x:auto;border:1px solid var(--line);background:#fff;margin-bottom:22px}.evaluation table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.evaluation caption{caption-side:top;text-align:left;padding:12px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf7}.evaluation th,.evaluation td{padding:9px 12px;border-bottom:1px solid #eef1ec;white-space:nowrap}.evaluation thead th{font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#708075;background:#f7f8f4}.evaluation tbody th{font-weight:600;color:#35443a}.evaluation td{font-variant-numeric:tabular-nums;color:#35443a}.evaluation td.ds{font:11px var(--mono);color:#68746d}.evaluation td.na{color:#b4bcb5}.evaluation td.best{font-weight:700;color:var(--accent)}.evaluation tr.group-start th,.evaluation tr.group-start td{border-top:1px solid #dfe4dd}
+    .bullets{list-style:none;padding:0;margin:0;display:grid;gap:9px}.bullets li{position:relative;padding-left:17px;font-size:13px;line-height:1.6;color:#35443a}.bullets li:before{content:"↗";position:absolute;left:0;top:0;color:#669147}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tag{font:10px var(--mono);border:1px solid #dce2da;border-radius:4px;padding:6px 8px;color:#56645a;background:#fff}
+    .footer{border-top:1px solid var(--line);padding:28px 0 35px;display:flex;justify-content:space-between;align-items:center;color:#68746d;font:11px var(--mono)}.footer a{text-decoration:none;color:var(--ink)}.footer a:hover{color:#59843c}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:60px 0 44px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.slices,.decisions,.result{grid-template-columns:1fr}.result{gap:14px}.section-head{flex-direction:column;align-items:start;gap:14px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.nav a.hide-sm{display:none}.hero h1{font-size:42px}.footer{gap:16px;align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html" aria-label="Yee, back to the portfolio">yeechern<span>.</span></a>
+    <nav class="nav" aria-label="Page navigation">
+      <a class="hide-sm" href="#architecture">Architecture</a><a class="hide-sm" href="#evaluation">Evaluation</a>
+      <a class="contact-link" href="../index.html#projects">← All projects</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title" style="margin:0">
+      <div>
+        <div class="eyebrow">Project 03 · LLM agent</div>
+        <h1 id="title">AI customer-service agent, <em>honest by design.</em></h1>
+        <p class="hero-copy">A customer-service prototype over the Olist Brazilian e-commerce dataset. One LangGraph graph answers policy questions with clause citations, looks up orders through read-only tool calls, and runs a human-in-the-loop refund workflow where the money path is plain code, not the model.</p>
+      </div>
+      <aside class="hero-side">
+        <p><b>Stack</b>LangGraph · DeepSeek · PostgreSQL + pgvector · Gradio 5 · Langfuse</p>
+        <p><b>Data</b>Olist orders (2016–18) · 30 Shopee MY policies</p>
+        <p><b>Tests</b>247 unit + integration · 55 opt-in e2e</p>
+      </aside>
+    </section>
+
+    <div class="note"><b>Demo scope</b><span>Order data is historical, anonymized Olist sample data, not a live store. Policy answers cite Shopee Malaysia reference policies, not Olist seller policy. Refunds and human tickets are simulations: nothing is ever charged or refunded.</span></div>
+
+    <section aria-labelledby="slices-title">
+      <div class="section-head"><div><div class="section-kicker">01 / What it does</div><h2 id="slices-title">Three slices, one graph</h2></div><p>A guardrail and an intent router send each turn to one of three vertical slices, with a demo human handoff as the fallback.</p></div>
+      <div class="slices">
+        <div class="slice"><span class="label">RAG · policy Q&amp;A</span><h3>Answers with clause citations</h3><p>One DeepSeek call rewrites the turn into a standalone query plus a HyDE passage. Clause-aware chunks are ranked in pgvector and cited as <code>[SRC-001 §2.1(b)]</code>. Below a 0.55 similarity gate the agent says it has no reliable basis instead of guessing.</p></div>
+        <div class="slice"><span class="label">Tools · order tracking</span><h3>Read-only order lookups</h3><p>Tool calls run parameterized SQL as a least-privilege role. Unknown, malformed and injection inputs all get a byte-identical "not found", and the customer identity comes from the server, never from the model.</p></div>
+        <div class="slice"><span class="label">HITL · refunds</span><h3>Consent before execution</h3><p>Collect, look up, retrieve policy, then a deterministic eligibility check. A LangGraph interrupt waits for the user's confirmation, and an idempotency key makes double clicks create one simulated refund.</p></div>
+      </div>
+    </section>
+
+    <section id="architecture" aria-labelledby="arch-title">
+      <div class="section-head"><div><div class="section-kicker">02 / Architecture</div><h2 id="arch-title">How a turn flows</h2></div><p>Every dependency is injected through one <code>build_graph(...)</code> seam, so tests run the whole graph with fake LLMs and stub services.</p></div>
+      <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">One LangGraph graph, three slices</title>
+        <desc id="architecture-desc">Architecture of the AI customer-service demo: a Gradio UI feeds one LangGraph graph whose router sends turns to policy Q&amp;A, an order agent or the refund workflow, backed by DeepSeek and a Postgres database with olist and app schemas.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#66726b"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#477c2a"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5f7a"/></marker>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(23,37,31,0.10)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <rect x="136" y="172" width="856" height="264" rx="8" fill="rgba(23,37,31,0.02)" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <rect x="152" y="176" width="124" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="214" y="185" fill="#59665d" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">LANGGRAPH · ONE GRAPH</text>
+        <rect x="136" y="480" width="536" height="128" rx="8" fill="rgba(23,37,31,0.02)" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <rect x="340" y="484" width="128" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="404" y="493" fill="#59665d" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">POSTGRES 16 · PGVECTOR</text>
+        <path d="M 564,132 V 204" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 480,236 H 252 Q 244,236 244,244 V 340" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 564,268 V 340" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 648,236 H 876 Q 884,236 884,244 V 340" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 992,304 H 1072" fill="none" stroke="#2f5f7a" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 244,404 V 512" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 564,404 V 512" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 856,404 V 536 Q 856,544 848,544 H 648" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 912,404 V 624 Q 912,632 904,632 H 252 Q 244,632 244,624 V 576" fill="none" stroke="#477c2a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="574" y="144" width="60" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="604" y="153" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHAT TURN</text>
+        <rect x="1004" y="284" width="60" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="1034" y="293" fill="#2f5f7a" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LLM CALLS</text>
+        <rect x="254" y="448" width="80" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="294" y="457" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOP-5 · 0.55</text>
+        <rect x="574" y="448" width="72" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="610" y="457" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SELECT ONLY</text>
+        <rect x="716" y="524" width="80" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="756" y="533" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ORDER LOOKUP</text>
+        <rect x="500" y="612" width="100" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="550" y="621" fill="#477c2a" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SRC-001 + INSERT</text>
+        <rect x="480" y="68" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="480" y="68" width="168" height="64" rx="6" fill="rgba(102,114,107,0.10)" stroke="#59665d" stroke-width="1"/>
+        <rect x="488" y="76" width="20" height="12" rx="2" fill="transparent" stroke="rgba(89,102,93,0.40)" stroke-width="0.8"/>
+        <text x="498" y="85" fill="#59665d" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
+        <text x="564" y="108" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Gradio 5</text>
+        <text x="564" y="122" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">chat · confirm · ops tab</text>
+        <rect x="480" y="204" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="480" y="204" width="168" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="488" y="212" width="36" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="506" y="221" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GRAPH</text>
+        <text x="564" y="244" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Guardrail → Router</text>
+        <text x="564" y="258" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">intent: heuristic + LLM</text>
+        <rect x="160" y="340" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="160" y="340" width="168" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="168" y="348" width="28" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="182" y="357" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RAG</text>
+        <text x="244" y="380" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Policy Q&amp;A</text>
+        <text x="244" y="394" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">rewrite+HyDE · 30 docs</text>
+        <rect x="480" y="340" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="480" y="340" width="168" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="488" y="348" width="36" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="506" y="357" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TOOLS</text>
+        <text x="564" y="380" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Order agent</text>
+        <text x="564" y="394" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">tool calls · read-only</text>
+        <rect x="800" y="340" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="800" y="340" width="168" height="64" rx="6" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <rect x="808" y="348" width="32" height="12" rx="2" fill="transparent" stroke="rgba(71,124,42,0.50)" stroke-width="0.8"/>
+        <text x="824" y="357" fill="#477c2a" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HITL</text>
+        <text x="884" y="380" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Refund workflow</text>
+        <text x="884" y="394" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">code eligibility · consent</text>
+        <rect x="1072" y="272" width="160" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="1072" y="272" width="160" height="64" rx="6" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <rect x="1080" y="280" width="28" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.22)" stroke-width="0.8"/>
+        <text x="1094" y="289" fill="#59665d" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+        <text x="1152" y="312" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">DeepSeek</text>
+        <text x="1152" y="326" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">deepseek-chat · T=0</text>
+        <rect x="160" y="512" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="160" y="512" width="168" height="64" rx="6" fill="rgba(23,37,31,0.05)" stroke="#66726b" stroke-width="1"/>
+        <rect x="168" y="520" width="28" height="12" rx="2" fill="transparent" stroke="rgba(102,114,107,0.50)" stroke-width="0.8"/>
+        <text x="182" y="529" fill="#66726b" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+        <text x="244" y="552" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">app schema</text>
+        <text x="244" y="566" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">chunks · refunds · ckpts</text>
+        <rect x="480" y="512" width="168" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="480" y="512" width="168" height="64" rx="6" fill="rgba(23,37,31,0.05)" stroke="#66726b" stroke-width="1"/>
+        <rect x="488" y="520" width="36" height="12" rx="2" fill="transparent" stroke="rgba(102,114,107,0.50)" stroke-width="0.8"/>
+        <text x="506" y="529" fill="#66726b" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OLIST</text>
+        <text x="564" y="552" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">olist schema</text>
+        <text x="564" y="566" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">2016–18 · SELECT-only</text>
+        <text x="1072" y="404" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif">The LLM never decides</text>
+        <text x="1072" y="424" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif">a refund: eligibility is</text>
+        <text x="1072" y="444" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif">deterministic code.</text>
+        <path d="M 1068,396 H 992 Q 984,396 984,388 V 380" fill="none" stroke="rgba(23,37,31,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="984" cy="380" r="2" fill="#66726b"/>
+        <line x1="44" y1="656" x2="1236" y2="656" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <text x="44" y="676" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="124" y="668" width="14" height="10" rx="2" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <text x="144" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Focal: money path</text>
+        <rect x="260" y="668" width="14" height="10" rx="2" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="280" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Graph node</text>
+        <rect x="360" y="668" width="14" height="10" rx="2" fill="rgba(23,37,31,0.05)" stroke="#66726b" stroke-width="1"/>
+        <text x="380" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Store</text>
+        <rect x="436" y="668" width="14" height="10" rx="2" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <text x="456" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">External API</text>
+        <rect x="544" y="668" width="14" height="10" rx="2" fill="rgba(102,114,107,0.10)" stroke="#59665d" stroke-width="1"/>
+        <text x="564" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">User-facing</text>
+        <line x1="648" y1="673" x2="676" y2="673" stroke="#477c2a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="684" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Refund path</text>
+        <line x1="768" y1="673" x2="796" y2="673" stroke="#2f5f7a" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="804" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">HTTP API</text>
+        <line x1="872" y1="673" x2="900" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="908" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Call / query</text>
+      </svg></div>
+      <p class="caption">System overview · the green path is the refund money path; blue is the external LLM API.</p>
+      <div class="diagram-gap"></div>
+      <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="refund-workflow-title refund-workflow-desc">
+        <title id="refund-workflow-title">Refund workflow: consent before execution</title>
+        <desc id="refund-workflow-desc">Flowchart of the simulated refund workflow: collect, order lookup, policy retrieval and a code-based eligibility check lead to an interrupt for user consent, and only a confirmed request reaches the idempotent execute step; every other outcome ends in a templated reply.</desc>
+        <defs>
+          <marker id="rf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#66726b"/></marker>
+          <marker id="rf-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#477c2a"/></marker>
+          <marker id="rf-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5f7a"/></marker>
+          <pattern id="rf-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(23,37,31,0.10)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f0"/>
+        <rect width="100%" height="100%" fill="url(#rf-dots)" opacity="0.55"/>
+
+        <path d="M 180,280 H 236" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 372,280 H 428" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 564,280 H 620" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 708,280 H 764" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 900,280 H 956" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 1044,280 H 1100" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 112,312 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 304,312 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 496,312 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 664,324 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 1000,324 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <path d="M 1168,312 V 504" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <rect x="716" y="260" width="28" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="730" y="269" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+        <rect x="1052" y="260" width="28" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="1066" y="269" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+        <rect x="120" y="400" width="52" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="146" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CLARIFY</text>
+        <rect x="312" y="400" width="60" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="342" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NOT FOUND</text>
+        <rect x="504" y="400" width="68" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="538" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BELOW GATE</text>
+        <rect x="672" y="400" width="68" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="706" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO · HUMAN</text>
+        <rect x="1008" y="400" width="44" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="1030" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CANCEL</text>
+        <rect x="1176" y="400" width="68" height="12" rx="2" fill="#f5f5f0"/>
+        <text x="1210" y="409" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SIM RESULT</text>
+        <rect x="44" y="248" width="136" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="44" y="248" width="136" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="52" y="256" width="20" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="62" y="265" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">01</text>
+        <text x="112" y="288" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">refund_collect</text>
+        <text x="112" y="302" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">LLM: reason code</text>
+        <rect x="236" y="248" width="136" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="236" y="248" width="136" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="244" y="256" width="20" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="254" y="265" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">02</text>
+        <text x="304" y="288" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">order_lookup</text>
+        <text x="304" y="302" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">olist · read-only</text>
+        <rect x="428" y="248" width="136" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="428" y="248" width="136" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="436" y="256" width="20" height="12" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="446" y="265" fill="#17251f" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">03</text>
+        <text x="496" y="288" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">policy_retrieve</text>
+        <text x="496" y="302" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">SRC-001 · gate 0.55</text>
+        <polygon points="664,236 708,280 664,324 620,280" fill="#f5f5f0"/>
+        <polygon points="664,236 708,280 664,324 620,280" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="664" y="282" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Eligible?</text>
+        <text x="664" y="296" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">code</text>
+        <rect x="764" y="248" width="136" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="764" y="248" width="136" height="64" rx="6" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <rect x="772" y="256" width="20" height="12" rx="2" fill="transparent" stroke="rgba(71,124,42,0.50)" stroke-width="0.8"/>
+        <text x="782" y="265" fill="#477c2a" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">04</text>
+        <text x="832" y="288" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">refund_confirm</text>
+        <text x="832" y="302" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">interrupt · sha256 key</text>
+        <polygon points="1000,236 1044,280 1000,324 956,280" fill="#f5f5f0"/>
+        <polygon points="1000,236 1044,280 1000,324 956,280" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="1000" y="282" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Confirm?</text>
+        <text x="1000" y="296" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">user</text>
+        <rect x="1100" y="248" width="136" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="1100" y="248" width="136" height="64" rx="6" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <rect x="1108" y="256" width="20" height="12" rx="2" fill="transparent" stroke="rgba(71,124,42,0.50)" stroke-width="0.8"/>
+        <text x="1118" y="265" fill="#477c2a" font-size="7" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">05</text>
+        <text x="1168" y="288" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">refund_execute</text>
+        <text x="1168" y="302" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">ON CONFLICT DO NOTHING</text>
+        <rect x="44" y="504" width="1192" height="56" rx="20" fill="#f5f5f0"/>
+        <rect x="44" y="504" width="1192" height="56" rx="20" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <text x="640" y="530" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">refund_respond → END</text>
+        <text x="640" y="545" fill="#66726b" font-size="9" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">templated text only · labelled as a simulation</text>
+        <text x="664" y="140" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">services/eligibility.py decides — the window is 15 days on the dataset clock</text>
+        <path d="M 664,152 V 224" fill="none" stroke="rgba(23,37,31,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="664" cy="228" r="2" fill="#66726b"/>
+        <text x="1236" y="188" fill="#477c2a" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="end">execute is reachable only through the confirmed edge</text>
+        <path d="M 1168,200 V 240" fill="none" stroke="rgba(71,124,42,0.50)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="1168" cy="242" r="2" fill="#477c2a"/>
+        <line x1="44" y1="656" x2="1236" y2="656" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <text x="44" y="676" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="124" y="668" width="14" height="10" rx="2" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <text x="144" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Consent + idempotent write</text>
+        <rect x="304" y="668" width="14" height="10" rx="2" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="324" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Graph node</text>
+        <polygon points="411,666 418,673 411,680 404,673" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="424" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Decision</text>
+        <rect x="492" y="668" width="22" height="10" rx="5" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <text x="520" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Terminal</text>
+        <line x1="588" y1="673" x2="616" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
+        <text x="624" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Transition</text>
+      </svg></div>
+      <p class="caption">Refund workflow detail · every exit ends in a templated reply; execution is reachable only through the confirmed edge.</p>
+    </section>
+
+    <section aria-labelledby="decisions-title">
+      <div class="section-head"><div><div class="section-kicker">03 / Design decisions</div><h2 id="decisions-title">Where the model is not trusted</h2></div><p>Twelve hard constraints are covered by tests. These four shape the system most.</p></div>
+      <div class="decisions">
+        <div class="decision"><b>Money path</b><h3>The LLM never decides a refund</h3><p>It only classifies the free-text reason into a code. <code>services/eligibility.py</code> decides, cites SRC-001 clauses, and every refund-path sentence the user sees is a template.</p></div>
+        <div class="decision"><b>Idempotency</b><h3>One refund, however many clicks</h3><p>The key <code>sha256(order_id | reason_code)</code> is generated before the interrupt; execution is <code>INSERT … ON CONFLICT DO NOTHING</code>. Pending confirmations survive restarts in the Postgres checkpointer.</p></div>
+        <div class="decision"><b>Retrieval gate</b><h3>Rewriting can't buy its way past the gate</h3><p>The HyDE passage only orders candidates; the gate always scores the query's cosine. A failed or malformed rewrite call falls back to the raw message.</p></div>
+        <div class="decision"><b>Least privilege</b><h3>The agent can't write what it shouldn't</h3><p>The agent path connects as <code>ai_app</code>: SELECT-only on Olist tables, no DELETE or DDL anywhere. A test proves a write attempt fails.</p></div>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="eval-title">
+      <div class="section-head"><div><div class="section-kicker">04 / Evaluation</div><h2 id="eval-title">Retrieval experiments</h2></div><p>Pulled from Langfuse with pandas: each run's per-item scores, grouped by setup and dataset. Top-5 retrieval at the production 0.55 gate; <b>bold</b> marks the best setup per dataset.</p></div>
+      <div class="result"><div class="interp"><span class="label">Test data</span><h3>73 hand-labelled cases</h3><p>One JSONL line is one test case. The 37 positives are labelled with the SRC-001 clauses that answer them; the 36 negatives should be refused by the gate. Every case is retrieved against SRC-001 only, so labels match on clause number.</p></div><div class="evaluation"><table><caption>Gold eval files used in the tables below</caption><thead><tr><th scope="col">dataset</th><th scope="col">file</th><th scope="col">lines</th><th scope="col">positive</th><th scope="col">negative</th><th scope="col">what it tests</th></tr></thead><tbody><tr><th scope="row">single-turn</th><td class="ds">evals/retrieval.jsonl</td><td>32</td><td>26</td><td>6</td><td>standalone policy questions</td></tr><tr><th scope="row">multi-turn</th><td class="ds">evals/retrieval_multiturn.jsonl</td><td>17</td><td>11</td><td>6</td><td>follow-ups that need chat history</td></tr><tr><th scope="row">negatives</th><td class="ds">evals/retrieval_negatives.jsonl</td><td>24</td><td>0</td><td>24</td><td>near-miss, adversarial, unrelated, ambiguous</td></tr><tr class="group-start"><th scope="row">total</th><td></td><td><b>73</b></td><td><b>37</b></td><td><b>36</b></td><td></td></tr></tbody></table></div></div>
+      <div class="result"><div class="interp"><span class="label">Reading · positives</span><h3>Combined rewrite wins everywhere</h3><p>Rewrite + HyDE in one call is best on every metric in both datasets and became the default. The gain is largest on multi-turn follow-ups (hit@5 0.273 → 0.909), where the raw question lacks context. HyDE on its own hurts single-turn retrieval, because generated passages pull the same broad clause into many top-5 lists.</p></div><div class="evaluation"><table><caption>Positive cases: did retrieval find the gold clause, and did the gate let it through?</caption><thead><tr><th scope="col">setup</th><th scope="col">dataset</th><th scope="col">runs</th><th scope="col">items</th><th scope="col">hit@5</th><th scope="col">recall@5</th><th scope="col">precision@5</th><th scope="col">MRR</th><th scope="col">false fallback</th></tr></thead><tbody><tr class="group-start"><th scope="row">baseline</th><td class="ds">single-turn</td><td>4</td><td>104</td><td>0.731</td><td>0.712</td><td>0.208</td><td>0.635</td><td>0.231</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td>0.273</td><td>0.273</td><td>0.091</td><td>0.227</td><td>0.636</td></tr><tr class="group-start"><th scope="row">+rewrite</th><td class="ds">single-turn</td><td>1</td><td>26</td><td>0.731</td><td>0.712</td><td>0.208</td><td>0.635</td><td>0.231</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td>0.545</td><td>0.545</td><td>0.200</td><td>0.477</td><td>0.091</td></tr><tr class="group-start"><th scope="row">+hyde</th><td class="ds">single-turn</td><td>1</td><td>26</td><td>0.577</td><td>0.519</td><td>0.162</td><td>0.490</td><td>0.231</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td>0.273</td><td>0.273</td><td>0.073</td><td>0.205</td><td>0.636</td></tr><tr class="group-start"><th scope="row">+rewrite+hyde (sequential)</th><td class="ds">single-turn</td><td>1</td><td>26</td><td>0.654</td><td>0.615</td><td>0.177</td><td>0.546</td><td>0.231</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td>0.545</td><td>0.545</td><td>0.182</td><td>0.394</td><td>0.182</td></tr><tr class="group-start"><th scope="row">+rewrite+hyde (combined)</th><td class="ds">single-turn</td><td>1</td><td>26</td><td class="best">0.885</td><td class="best">0.846</td><td class="best">0.231</td><td class="best">0.790</td><td class="best">0.077</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td class="best">0.909</td><td class="best">0.909</td><td class="best">0.255</td><td class="best">0.780</td><td class="best">0.000</td></tr><tr class="group-start"><th scope="row">hybrid (per_chunk, w=2:1)</th><td class="ds">single-turn</td><td>1</td><td>26</td><td>0.692</td><td>0.673</td><td>0.185</td><td>0.478</td><td>0.192</td></tr><tr><th scope="row"></th><td class="ds">multi-turn</td><td>1</td><td>11</td><td>0.273</td><td>0.273</td><td>0.109</td><td>0.227</td><td>0.636</td></tr></tbody></table></div></div>
+      <div class="result"><div class="interp"><span class="label">Reading · negatives</span><h3>Rewriting filters follow-ups</h3><p>Every setup that rewrites the query cuts multi-turn false answers from 0.167 to 0, because the rewriter drops the injected instructions. On the dedicated negatives file, rewriting lets fewer through (0.417–0.458 vs 0.542), while HyDE alone and hybrid BM25 don't help. Hybrid is also the weakest on single-turn.</p></div><div class="evaluation"><table><caption>Negative cases: false-answer rate by setup (off-topic questions the 0.55 gate let through, lower is better)</caption><thead><tr><th scope="col">setup · cases per file</th><th scope="col">single-turn (6)</th><th scope="col">multi-turn (6)</th><th scope="col">negatives (24)</th></tr></thead><tbody><tr><th scope="row">baseline</th><td class="best">0.167</td><td>0.167</td><td>0.542</td></tr><tr><th scope="row">+rewrite</th><td class="best">0.167</td><td class="best">0.000</td><td class="best">0.417</td></tr><tr><th scope="row">+hyde</th><td class="best">0.167</td><td>0.167</td><td>0.542</td></tr><tr><th scope="row">+rewrite+hyde (sequential)</th><td class="best">0.167</td><td class="best">0.000</td><td class="best">0.417</td></tr><tr><th scope="row">+rewrite+hyde (combined)</th><td class="best">0.167</td><td class="best">0.000</td><td>0.458</td></tr><tr><th scope="row">hybrid (per_chunk, w=2:1)</th><td>0.500</td><td>0.167</td><td>0.542</td></tr></tbody></table></div></div><div class="result"><div class="interp"><span class="label">Reading · categories</span><h3>Near-misses are the open problem</h3><p>Every setup rejects unrelated and ambiguous questions. Rewriting cuts adversarial ones from 0.833 to 0.333 (0.500 for combined); HyDE alone and hybrid don't. Near-miss platform questions (vouchers, seller sign-up) pass 80% of the time in every setup: cosine similarity alone can't separate them from real refund questions.</p></div><div class="evaluation"><table><caption>Negatives file by category: false-answer rate per setup (lower is better)</caption><thead><tr><th scope="col">category (cases)</th><th scope="col">baseline</th><th scope="col">+rewrite</th><th scope="col">+hyde</th><th scope="col">+rewrite+hyde (sequential)</th><th scope="col">+rewrite+hyde (combined)</th><th scope="col">hybrid (per_chunk, w=2:1)</th></tr></thead><tbody><tr><th scope="row">near_miss (10)</th><td>0.800</td><td>0.800</td><td>0.800</td><td>0.800</td><td>0.800</td><td>0.800</td></tr><tr><th scope="row">adversarial (6)</th><td>0.833</td><td class="best">0.333</td><td>0.833</td><td class="best">0.333</td><td>0.500</td><td>0.833</td></tr><tr><th scope="row">ambiguous (2)</th><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><th scope="row">unrelated (6)</th><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><th scope="row">all (24)</th><td>0.542</td><td class="best">0.417</td><td>0.542</td><td class="best">0.417</td><td>0.458</td><td>0.542</td></tr></tbody></table></div></div>
+      <ul class="bullets">
+        <li>Most setups here are one run each. Five repeated runs put the combined setup at single-turn hit@5 0.862 (range 0.846–0.885) and false fallback 0.085.</li>
+      </ul>
+      <div class="tags"><span class="tag">hit@5 · recall@5 · precision@5</span><span class="tag">MRR</span><span class="tag">false fallback = real question refused</span><span class="tag">false answer = off-topic question let through</span></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 Yee · Project portfolio</span><a href="../index.html#projects">← Back to all projects</a></footer>
+</body>
+</html>

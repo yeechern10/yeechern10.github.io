@@ -39,7 +39,7 @@
         <p class="hero-copy">I build end-to-end machine learning projects, from data pipelines and model workflows to APIs, cloud deployment, and monitoring.</p>
       </div>
       <aside class="hero-side">
-        <p>SELECTED WORK<br>02 PROJECTS · 02 SYSTEMS</p>
+        <p>SELECTED WORK<br>03 PROJECTS · 03 SYSTEMS</p>
         <a href="#projects">Explore the projects <span>↓</span></a>
       </aside>
     </section>
@@ -100,6 +100,34 @@
           <div class="project-links"><a href="https://github.com/yeechern10/churn_detection" target="_blank" rel="noreferrer">GitHub repository ↗</a><a href="https://dagshub.com/yeeislazy/churn_detection.mlflow/" target="_blank" rel="noreferrer">MLflow tracking ↗</a></div>
         </div>
         <figure class="visual"><img src="assets/churn-mlops.png" alt="Architecture diagram showing local model training, model artifact packaging, SageMaker and EC2 deployment, inference, and monitoring" loading="lazy"><figcaption>Reference overview · Use the Architecture diagram link above for the redrawn version.</figcaption></figure>
+      </article>
+
+      <article class="project">
+        <div class="project-copy">
+          <div class="project-top"><span class="project-number">03 — LLM agent</span><span class="project-type">RAG · tool calling · HITL</span></div>
+          <h3>AI Customer Service Agent</h3>
+          <p class="summary">A customer-service agent over the Olist e-commerce dataset. One LangGraph graph answers policy questions with clause citations, tracks orders through read-only tool calls, and runs a human-in-the-loop simulated refund workflow where eligibility is decided by code, not the model.</p>
+          <div class="evaluation">
+            <table aria-label="Retrieval evaluation, single-turn questions">
+              <thead><tr><th scope="col">Retrieval · single-turn</th><th scope="col">Hit@5</th><th scope="col">False fallback</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Raw-text baseline</th><td>0.731</td><td>0.231</td></tr>
+                <tr><th scope="row">Rewrite + HyDE · mean of 5 runs</th><td>0.862</td><td>0.085</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="metric-note">Top-5 retrieval at the production 0.55 similarity gate. False fallback is the share of real policy questions the gate refused.</p>
+          <h4>Engineering highlights</h4>
+          <ul class="bullets">
+            <li>RAG over 30 policies with clause-aware chunks, a similarity gate and honest templated fallbacks.</li>
+            <li>Refund confirmation is a LangGraph interrupt persisted in Postgres; idempotent execution prevents double refunds.</li>
+            <li>Least-privilege database roles, uniform not-found responses and pre-LLM injection screens.</li>
+            <li>Retrieval and answer evals tracked in Langfuse, with an LLM judge calibrated on hand labels.</li>
+          </ul>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">DeepSeek</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Gradio</span><span class="tag">Langfuse</span></div>
+          <div class="project-links"><a href="projects/ai-service.html">Project details →</a></div>
+        </div>
+        <figure class="visual"><img src="assets/ai-service-architecture.png" alt="Architecture diagram: Gradio UI into one LangGraph graph with guardrail and router, policy Q&amp;A, order agent and refund workflow, backed by PostgreSQL schemas and the DeepSeek API" loading="lazy"><figcaption>System overview · the green path is the refund money path.</figcaption></figure>
       </article>
 
 

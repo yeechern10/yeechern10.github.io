@@ -1,0 +1,151 @@
+# Portfolio style guide
+
+The house style for `index.html`, the project detail pages in `projects/`, and the architecture diagrams embedded in them. The reference implementation is `projects/ai-service.html`.
+
+GitHub Pages runs Jekyll, which skips dot-folders, so this file is never published.
+
+---
+
+## 1. Tokens
+
+These are the CSS custom properties on `:root`. Use the token names, not raw hex values.
+
+| Token | Value | Use |
+|---|---|---|
+| `--paper` | `#f5f5f0` | Page background |
+| `--ink` | `#17251f` | Primary text, strong borders |
+| `--muted` | `#68746d` (diagrams: `#66726b`) | Secondary text |
+| `--soft` | `#59665d` | Body copy in cards, `code` |
+| `--line` | `#d9dfd8` | Every hairline border |
+| `--accent` | `#477c2a` | Focal and "best" values, links on hover |
+| `--link` | `#2f5f7a` | External or API arrows in diagrams only |
+| `--green` | `#baf36a` | Lime highlight (dark skin accent); rarely used on light |
+
+Secondary greys and greens are used inline. Keep them; don't invent new ones.
+
+| Value | Use |
+|---|---|
+| `#fafaf7` | Card and table-caption fill |
+| `#edf1e9` | Tinted panels: figure background, the demo-scope note |
+| `#e9f3e2` + `#567543` | Type pill fill and text |
+| `#628e45` / `#558d38` | Hero `<em>`, brand dot |
+| `#669147` | Bullet arrows `↗` |
+| `#719458` / `#59715d` | Eyebrow rule and text |
+| `#eef1ec`, `#e7ebe5` | Table row dividers |
+| `#b4bcb5` | Muted table cells ("not run", "–") |
+
+**Rules**
+- No shadows. Borders are 1px `--line`.
+- Radius is 0 on cards and tables, 4px on tags, and 999px only on pills and the nav contact button.
+- Green is editorial, not decoration. Use it on one or two things per block: the best value in a table, the hero `<em>`, the focal diagram node.
+
+## 2. Typography
+
+The font link is the same on every page; detail pages add DM Sans italic for diagram callouts.
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+```
+
+| Role | Font | Size / weight | Notes |
+|---|---|---|---|
+| Hero H1 | Manrope | 600, `clamp(40px,6vw,74px)/1`, tracking -.07em | One `<em>` phrase, colored `#628e45`, upright |
+| Section H2 | Manrope | 600, 33–35px, tracking -.055em | |
+| Card/block H3 | Manrope | 700, 17–29px, tracking -.03 to -.05em | |
+| Body | DM Sans | 13–17px, line-height 1.6–1.7 | Hero copy 17px; card copy 13–14px |
+| Eyebrow / kicker / label | DM Mono | 11px, uppercase, letter-spacing .09em | Eyebrow has a 22px rule before it |
+| Table headers, tags, captions | DM Mono | 10px, uppercase on headers | |
+| Code / identifiers | DM Mono | 12px, `--soft` | |
+
+Mono is only for labels and technical strings, never for body text.
+
+## 3. Layout and components
+
+- **Container:** `.wrap`, `width:min(1160px, calc(100% - 48px))`.
+- **Breakpoints:** 860px (detail) / 800px (index), where grids collapse to one column; and 520px, where padding tightens and secondary nav links hide.
+- **Topbar** (76px, bottom hairline):
+  - Brand `yeechern<span>.</span>` on the left; on detail pages it links to `../index.html`.
+  - Nav on the right, ending in a pill button. On detail pages that button is "← All projects".
+- **Hero:** a 2-column grid `1.45fr .55fr`. The left holds the eyebrow, H1 and copy. The right is a mono side panel with a left hairline, in `<b>`-label/value pairs (Stack / Data / Tests).
+- **Section head:** kicker `NN / Name`, then the H2 on the left, with a ≤420px muted note on the right.
+- **Project card** (index):
+  - Grid `1fr 1fr`: copy on the left, `figure.visual` on the right (fill `#edf1e9`, image opens the lightbox on click).
+  - The copy runs in this order: number + type pill, H3, summary, optional small `.evaluation` table, `metric-note`, "Engineering highlights" bullets, tags, links.
+  - Internal links read "Project details →"; external ones read "GitHub repository ↗".
+- **Note panel:** `.note` on `#edf1e9`, with a mono label ("Demo scope") and one sentence. Use it for honesty labels: historical data, simulations.
+- **Three-up cards:** `.slices`, grid `1.1fr 1fr .9fr`. Vary the widths; never use three equal cards.
+- **Decision grid:** `.decisions`, a 2-column grid of hairline cells, each with a mono label, H3 and paragraph.
+- **Bullets:** no list style. Use a green `↗` pseudo-element, 13px text.
+- **Tags:** 10px mono chips with a white fill and a `#dce2da` border.
+- **Footer:** a hairline on top, mono 11px, "© 2026 Yee · Project portfolio" on the left and a link on the right.
+
+### Result tables
+
+- **Wrapper:** `.evaluation`, a white box with a 1px border and `overflow-x:auto`.
+  - A bold 13px `<caption>` on `#fafaf7` asks the question the table answers.
+- **Headers:**
+  - Column headers are 10px mono uppercase.
+  - Row headers (`th scope=row`) are DM Sans 600.
+  - Numbers are tabular and shown to 3 decimals.
+- **Best values:** `td.best` (700 weight, `--accent`) marks the best value per column or row. Nothing is marked when every value ties.
+- **Missing cells:** `td.na` in `#b4bcb5` reading "not run" or "–". Don't leave cells blank.
+- **Grouped rows:** label the group on its first row only and blank it after. Add `tr.group-start` for a slightly stronger divider.
+- **Keep tables narrow:**
+  - Prefer two small tables over one wide one with mostly empty cells.
+  - Put counts in headers or row labels, e.g. `negatives (24)`, instead of in separate count columns.
+- **Reading beside each table:**
+  - Wrap each table in `.result`, a grid `240px minmax(0,1fr)` with a 28px gap, and put an `.interp` block on the left.
+  - The `.interp` block has a 2px `--accent` top rule, a mono label "Reading · <table>", an 18px H3 headline that states the finding, and 2–3 sentences with the key numbers.
+  - The table carries the data; the reading says what it means.
+
+## 4. Detail page template (`projects/<slug>.html`)
+
+1. Topbar: brand → `../index.html`; anchors to sections; "← All projects".
+2. Hero: eyebrow `Project NN · type`, H1 with one `<em>` phrase, a 2–3 sentence summary, and the side panel.
+3. `.note` with honesty or scope caveats.
+4. `01 / What it does`: `.slices`, three cards.
+5. `02 / Architecture`: inline SVG diagrams in `.diagram` (bordered, `overflow-x:auto`, SVG `min-width:1100px`), each followed by a 10px mono caption.
+6. `03 / Design decisions`: `.decisions` with four cells.
+7. `04 / Evaluation`: `.result` blocks (reading + table), then one short bullet of caveats, then glossary tags.
+8. Footer with "← Back to all projects".
+
+Pages are self-contained: CSS goes in `<style>`, there's no JS unless needed, and assets are referenced with `../assets/...`.
+
+## 5. Architecture diagrams
+
+Diagrams are made with the **diagram-design** skill using the saved **`portfolio`** profile (`~/.diagram-design/profiles/portfolio.md`). A project opts in with a `.diagram-design` file containing `profile: portfolio`, with LF line endings. The style is the "full editorial" variant.
+
+- **Canvas:**
+  - viewBox `0 0 1280 720` (doc-wide), on dotted paper `#f5f5f0`.
+  - Zones are `#edf1e9`-ish panels, each with a 7–8px mono uppercase label (e.g. `LANGGRAPH · ONE GRAPH`).
+- **Text:**
+  - Node names: DM Sans 600, 12px.
+  - Sublabels, tags and arrow labels: DM Mono 7–9px. Arrow labels are uppercase and sit on a paper-colored mask with a gap from the line.
+  - Callouts: DM Sans *italic* 14px in `--muted`, attached with a dashed leader. Two at most.
+- **Node treatments:**
+  - Graph or step node: white fill, `--ink` 1px border.
+  - Store: `#edf1e9` fill, muted border.
+  - External API: paper fill, light border.
+  - Focal node: `accent-tint` fill (`rgba(71,124,42,.08)`) with an `--accent` border.
+  - Every node has a small mono type tag (`RAG`, `TOOLS`, `HITL`, `API`) in its top-left corner, `rx=2`.
+- **Arrows:**
+  - Orthogonal only, with rounded elbows (r≈8); never diagonal.
+  - Muted grey by default; `--accent` for the one headline path (e.g. the money path); `--link` blue for external API calls; dashed `5,4` for optional, async or return paths.
+- **Budget:** ≤9 nodes, ≤12 arrows, ≤2 accent elements, ≤2 callouts. Past that, split into an overview plus a detail diagram (e.g. `architecture` + `refund-workflow`).
+- **Legend:** a horizontal strip along the bottom edge, covering only the types used.
+- **Checks:** before shipping, run the skill's `scripts/self_check.py` and `scripts/verify_geometry.py` (both must report 0 findings), then look at a render.
+
+### Using diagrams on the site
+
+- **Detail pages:** inline the `<svg>` from the diagram HTML.
+  - When two diagrams share a page, prefix one diagram's IDs: `arrow`, `arrow-accent`, `arrow-link` and `dots` become `rf-arrow` and so on, with every `url(#…)` updated to match. Otherwise the markers collide.
+  - The page already loads the same fonts, so the SVG text renders correctly.
+- **Index cards:** use a PNG (`assets/<slug>-architecture.png`). Screenshot the SVG element with Playwright from a local `python -m http.server` (`file://` is blocked).
+  - Fonts don't load inside `<img src=".svg">`, so don't use an SVG file there.
+
+## 6. Voice
+
+- Plain, specific and short. Headlines state a finding ("Near-misses are the open problem"), not a topic.
+- Numbers are written to 3 decimals in tables and quoted with their comparison in prose ("0.273 → 0.909").
+- State limits and caveats openly: single runs vs repeated means, "not run", demo or simulation labels.
+- Don't link private repositories; visitors would get a 404.
