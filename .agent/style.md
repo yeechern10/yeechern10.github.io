@@ -148,6 +148,13 @@ Diagrams are made with the **diagram-design** skill using the saved **`portfolio
 - **Detail pages:** inline the `<svg>` from the diagram HTML.
   - When two diagrams share a page, prefix one diagram's IDs: `arrow`, `arrow-accent`, `arrow-link` and `dots` become `rf-arrow` and so on, with every `url(#…)` updated to match. Otherwise the markers collide.
   - The page already loads the same fonts, so the SVG text renders correctly.
+  - **Crop the whitespace when embedding, not in the source.** The source diagrams keep their full `0 0 1280 720` canvas. The page builder rewrites only the inlined copy.
+    - **Top:** the viewBox starts 36 units above the first drawn element (the topmost node, zone or callout). So it's `0 32 …` for a diagram whose content starts at y=68, not `0 0 …`.
+    - **Bottom:** the viewBox ends 36 units below the legend text (y=680 in the standard template).
+    - **Equal gap above the legend:** every diagram on a page has the same gap between its last node or arrow and the legend rule, about 24 units.
+      - If a diagram has an empty band there, lift the legend strip, from the rule at y=656 to the end of the SVG, with a `<g transform="translate(0,-N)">` wrapper. Shrink the viewBox height by the same N.
+      - The refund workflow uses N=72, because its last node ends at y=560.
+    - To find the content bounds, run `getBBox()` over the SVG's shapes in the browser, skipping `<defs>` and the full-canvas background rect.
 - **Index cards:** use a PNG (`assets/<slug>-architecture.png`). Screenshot the SVG element with Playwright from a local `python -m http.server` (`file://` is blocked).
   - Fonts don't load inside `<img src=".svg">`, so don't use an SVG file there.
 

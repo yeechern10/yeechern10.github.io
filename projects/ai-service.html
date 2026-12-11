@@ -66,7 +66,7 @@
       <div class="section-head"><div><div class="section-kicker">02 / Architecture</div><h2 id="arch-title">How a turn flows</h2></div><p>Every dependency is injected through one <code>build_graph(...)</code> seam, so tests run the whole graph with fake LLMs and stub services.</p></div>
       <figure class="fig">
         <figcaption class="fig-head"><span class="fig-no">Fig. 01</span><div><h3>System overview</h3><p>The <b class="k-accent">green</b> path is the refund money path; <b class="k-link">blue</b> is the external LLM API.</p></div></figcaption>
-        <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <div class="diagram"><svg viewBox="0 32 1280 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
         <title id="architecture-title">One LangGraph graph, three slices</title>
         <desc id="architecture-desc">Architecture of the AI customer-service demo: a Gradio UI feeds one LangGraph graph whose router sends turns to policy Q&amp;A, an order agent or the refund workflow, backed by DeepSeek and a Postgres database with olist and app schemas.</desc>
         <defs>
@@ -181,7 +181,7 @@
       <div class="diagram-gap"></div>
       <figure class="fig">
         <figcaption class="fig-head"><span class="fig-no">Fig. 02</span><div><h3>Refund workflow</h3><p>Every exit ends in a templated reply; execution is reachable only through the confirmed edge.</p></div></figcaption>
-        <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="refund-workflow-title refund-workflow-desc">
+        <div class="diagram"><svg viewBox="0 90 1280 554" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="refund-workflow-title refund-workflow-desc">
         <title id="refund-workflow-title">Refund workflow: consent before execution</title>
         <desc id="refund-workflow-desc">Flowchart of the simulated refund workflow: collect, order lookup, policy retrieval and a code-based eligibility check lead to an interrupt for user consent, and only a confirmed request reaches the idempotent execute step; every other outcome ends in a templated reply.</desc>
         <defs>
@@ -269,7 +269,7 @@
         <text x="1236" y="188" fill="#477c2a" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="end">execute is reachable only through the confirmed edge</text>
         <path d="M 1168,200 V 240" fill="none" stroke="rgba(71,124,42,0.50)" stroke-width="1" stroke-dasharray="4,3"/>
         <circle cx="1168" cy="242" r="2" fill="#477c2a"/>
-        <line x1="44" y1="656" x2="1236" y2="656" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <g transform="translate(0,-72)"><line x1="44" y1="656" x2="1236" y2="656" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
         <text x="44" y="676" fill="#66726b" font-size="8" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
         <rect x="124" y="668" width="14" height="10" rx="2" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
         <text x="144" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Consent + idempotent write</text>
@@ -281,7 +281,7 @@
         <text x="520" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Terminal</text>
         <line x1="588" y1="673" x2="616" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
         <text x="624" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Transition</text>
-      </svg></div>
+      </g></svg></div>
       </figure>
     </section>
 
