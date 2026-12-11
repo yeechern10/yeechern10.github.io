@@ -69,15 +69,21 @@ Mono is only for labels and technical strings, never for body text.
 - **Hero:** a 2-column grid `1.45fr .55fr`. The left holds the eyebrow, H1 and copy. The right is a mono side panel with a left hairline, in `<b>`-label/value pairs (Stack / Data / Tests).
 - **Section head:** kicker `NN / Name`, then the H2 on the left, with a ≤420px muted note on the right.
 - **Project card** (index):
-  - Grid `1fr 1fr`: copy on the left, `figure.visual` on the right (fill `#edf1e9`, image opens the lightbox on click).
-  - The copy runs in this order: number + type pill, H3, summary, optional small `.evaluation` table, `metric-note`, "Engineering highlights" bullets, tags, links.
+  - Two rows. On top, `.project-copy` is a grid `1.1fr 1fr` (gap 48px). Below it, `figure.visual` spans the full card width with no divider and inherits the card's fill, so text and diagram read as one block; the image and caption share the copy's 36px side padding.
+  - Neighbouring cards alternate fill: odd cards `#fafaf7`, even cards (`.project:nth-of-type(even)`) `#edf1e9` with a `#d3dbd0` border. The image opens the lightbox on click; hover zoom is a subtle `scale(1.015)`.
+  - The left column `.copy-main` holds the number + type pill, H3, summary, optional small `.evaluation` table and `metric-note`. The right column `.copy-side` holds the "Engineering highlights" (or "What it does") bullets, tags and links.
+  - The copy collapses to one column at ≤1080px, so the result tables never scroll sideways at desktop widths.
+  - Why full width: the diagrams are 16:9 at 1280 wide; in a half-width column they shrank to an unreadable strip in an empty panel.
   - Internal links read "Project details →"; external ones read "GitHub repository ↗".
 - **Note panel:** `.note` on `#edf1e9`, with a mono label ("Demo scope") and one sentence. Use it for honesty labels: historical data, simulations.
+- **Key numbers** (index, directly under the hero): `.key-numbers`, a 3-cell hairline row (grid `1.1fr 1fr .9fr`, rules top and bottom, vertical dividers). Each cell is a link to that project's `#evaluation` section, with a mono `.label` (`Project · what`), one Manrope 600 34px figure, and a 12px muted source line saying what the number is and how it was measured. Only verified numbers already on a detail page; an arrow `→` between baseline and result takes `--accent`. One column at ≤800px.
 - **Three-up cards:** `.slices`, grid `1.1fr 1fr .9fr`. Vary the widths; never use three equal cards.
 - **Decision grid:** `.decisions`, a 2-column grid of hairline cells, each with a mono label, H3 and paragraph.
 - **Bullets:** no list style. Use a green `↗` pseudo-element, 13px text.
 - **Tags:** 10px mono chips with a white fill and a `#dce2da` border.
 - **Footer:** a hairline on top, mono 11px, "© 2026 Yee · Project portfolio" on the left and a link on the right.
+- **Head tags:** every page links the favicon (`favicon.svg` at the root, `../favicon.svg` from `projects/`) and carries Open Graph tags (`og:title` and `og:description` copied from `<title>` and the meta description, `og:url`, absolute `og:image` = `assets/og-card.png`, 1200×630) plus `twitter:card=summary_large_image`.
+- **Motion:** the index uses one CSS-only scroll reveal: `.project`, `.key-numbers` and `.stack-item` fade up 16px over the first 160px of entering the viewport (`animation-timeline:view()`). It sits inside `prefers-reduced-motion:no-preference` and `@supports`, so other browsers show content at once. No JS, no other animation; detail pages have none.
 
 ### Result tables
 

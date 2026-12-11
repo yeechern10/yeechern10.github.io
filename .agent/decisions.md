@@ -48,3 +48,23 @@ Append new entries at the bottom: date, decision, why. Entries before 2026-12-11
 - **Decision:** `projects/churn-detection.html` shows validation metrics pulled from the DAGsHub MLflow experiment (dataset v4, 248 runs): best run per model family, and the served champion at its three logged thresholds. Test-set cells read "not run". The page states that the champion is not the grid's best run (val F1 0.547, rank 222/248, vs logistic regression 0.638).
 - **Why:** the champion has no `test_*` metrics logged, and the index card's numbers (0.62/0.75, 0.82/0.72) could not be traced to any logged run. Only verified numbers go on the page (honest-results constraint).
 - **Follow-up (same day):** the index card now uses the same verified validation numbers (served champion at 0.50 and 0.34, best grid run), drops the untraceable "Peers' best · Kaggle" row, and no longer claims a SageMaker route or a Champion / Latest fallback.
+
+### 2026-12-11 — Full-width diagrams on index cards
+- **Decision:** project cards put the copy in a 2-column row and the architecture PNG in a full-width row beneath it, instead of copy and figure side by side. Copy collapses to one column at ≤1080px.
+- **Why:** the 16:9 diagrams in a half-width column rendered as a small unreadable strip inside a tall empty panel. Full width shows them at about 0.87× of their 1280 source, close to the detail pages.
+
+### 2026-12-11 — Key-numbers strip under the hero
+- **Decision:** replace the "Independent engineering projects / End-to-end engineering" strip with three headline results, each linking to its project's evaluation section: AI service Hit@5 0.731 → 0.862 (mean of 5 runs), tellme ≤ 1.013 mean attempts over 625 calls, churn 248 MLflow runs.
+- **Why:** shows evidence in the first screen. Every figure is copied from a detail page's evaluation, so the honest-results constraint holds; update the strip when those numbers change.
+
+### 2026-12-11 — Favicon and link previews
+- **Decision:** add `favicon.svg` ("y" with the lime dot on `--ink`) and Open Graph / Twitter tags on every page, with one shared `assets/og-card.png` made from the hero.
+- **Why:** the live site returned a 404 for the favicon, and shared links showed no preview.
+
+### 2026-12-11 — CSS-only scroll reveal
+- **Decision:** cards, the key-numbers strip and toolkit cells fade up on scroll using `animation-timeline:view()`, only when the user allows motion and the browser supports it.
+- **Why:** adds a little life without JS (hard constraint 2); unsupported browsers and reduced-motion users see the page unchanged.
+
+### 2026-12-11 — One fill per card, alternating between cards
+- **Decision:** a card's figure inherits the card background (no hairline between text and diagram), and neighbouring cards alternate `#fafaf7` / `#edf1e9`.
+- **Why:** the separate tinted figure panel made the intro and diagram look like two blocks; alternating fills separates projects instead of splitting each one.
