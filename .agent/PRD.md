@@ -32,10 +32,10 @@ People assessing ML / MLOps / LLM-systems engineering skill, such as recruiters 
 | # | Project | Type | Detail page |
 |---|---|---|---|
 | 01 | tellme — News-to-Event Intelligence | LLM application, agent pipeline | no (GitHub link) |
-| 02 | Customer Churn Prediction System | Model serving & observability | no (GitHub + MLflow links) |
+| 02 | Customer Churn Prediction System | Model serving & observability | `projects/churn-detection.html` |
 | 03 | AI Customer Service Agent | LLM agent: RAG, tool calling, HITL | `projects/ai-service.html` |
 
 ## Open questions
 
-- Should projects 01 and 02 get detail pages?
+- Should project 01 get a detail page?
 - What should happen to the unreferenced `assets/customer-churn-architecture.html` and `assets/stock-mlops.png` (link, redraw in house style, or delete)?

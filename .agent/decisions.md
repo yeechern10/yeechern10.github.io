@@ -43,3 +43,8 @@ Append new entries at the bottom: date, decision, why. Entries before 2026-12-11
 ### 2026-12-11 — tellme page reports latency and attempts, not judger scores
 - **Decision:** the tellme evaluation section shows per-step latency (mean, p95), whole-build time and mean `total_attempts` from the `notebook/langfuse.ipynb` export of 2026-12-07. Judger `overall_score` stays "not run". Supersedes the "ships without scores" entry above for latency and attempts only.
 - **Why:** latency and attempts are real span data with usable counts. The score export mixes all four steps, mixes time windows and prompt versions, and the Gemma judger may grade Gemma's own outputs, so it can't support per-step numbers yet.
+
+### 2026-12-11 — Churn detail page reports DAGsHub validation metrics only
+- **Decision:** `projects/churn-detection.html` shows validation metrics pulled from the DAGsHub MLflow experiment (dataset v4, 248 runs): best run per model family, and the served champion at its three logged thresholds. Test-set cells read "not run". The page states that the champion is not the grid's best run (val F1 0.547, rank 222/248, vs logistic regression 0.638).
+- **Why:** the champion has no `test_*` metrics logged, and the index card's numbers (0.62/0.75, 0.82/0.72) could not be traced to any logged run. Only verified numbers go on the page (honest-results constraint).
+- **Follow-up (same day):** the index card now uses the same verified validation numbers (served champion at 0.50 and 0.34, best grid run), drops the untraceable "Peers' best · Kaggle" row, and no longer claims a SageMaker route or a Champion / Latest fallback.

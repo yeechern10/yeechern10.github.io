@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Telco customer churn prediction: a grid of scikit-learn pipelines tracked in MLflow on DAGsHub, the champion served by FastAPI on AWS EC2 with Prometheus, Grafana and Alertmanager monitoring.">
+  <meta name="theme-color" content="#f5f5f0">
+  <title>Customer Churn Prediction System · Yee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f5f0;--ink:#17251f;--muted:#68746d;--soft:#59665d;--line:#d9dfd8;--accent:#477c2a;--link:#2f5f7a;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:Manrope,"DM Sans",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--display);font-weight:800;letter-spacing:-.06em;font-size:24px;text-decoration:none}.brand span{color:#558d38}.nav{display:flex;gap:28px;align-items:center}.nav a{font-size:13px;text-decoration:none;color:#46534b}.nav a:hover{color:#477c2a}.nav .contact-link{border:1px solid var(--ink);padding:10px 15px;border-radius:999px;color:var(--ink)}
+    .eyebrow,.section-kicker,.label{font:11px var(--mono);text-transform:uppercase;letter-spacing:.09em}
+    .hero{padding:80px 0 56px;display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end}.eyebrow{display:flex;align-items:center;gap:10px;color:#59715d}.eyebrow:before{content:"";width:22px;height:1px;background:#719458}.hero h1{font:600 clamp(40px,6vw,74px)/1 var(--display);letter-spacing:-.07em;margin:22px 0 24px}.hero h1 em{font-style:normal;color:#628e45}.hero-copy{font-size:17px;line-height:1.7;color:#57645c;max-width:640px;margin:0}.hero-side{padding:0 0 6px 26px;border-left:1px solid var(--line);font:12px/1.8 var(--mono);color:#647168}.hero-side b{display:block;color:var(--ink);font-weight:500}.hero-side p{margin:0 0 14px}
+    .note{display:flex;gap:12px;padding:16px 18px;border:1px solid var(--line);background:#edf1e9;font-size:13px;line-height:1.65;color:#35443a}.note b{font:11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#567543;white-space:nowrap;padding-top:2px}
+    section{margin:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:22px}.section-kicker{color:#718076;margin-bottom:10px}.section-head h2{font:600 33px/1.1 var(--display);letter-spacing:-.055em;margin:0}.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .slices{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:14px}.slice{background:#fafaf7;border:1px solid var(--line);padding:22px 24px}.slice .label{color:#567543}.slice h3{font:700 20px/1.2 var(--display);letter-spacing:-.04em;margin:12px 0 10px}.slice p{font-size:13px;line-height:1.65;color:#59665d;margin:0}
+    .diagram{border:1px solid var(--line);background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain}.diagram svg{display:block;width:100%;min-width:1100px;height:auto}.diagram-gap{height:36px}.fig{margin:0}.fig .diagram{border-top:0}.fig-head{display:flex;align-items:center;gap:16px;background:var(--ink);color:#f5f5f0;padding:9px 18px;border:1px solid var(--ink)}.fig-no{flex:none;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#17251f;background:#baf36a;padding:3px 8px;border-radius:4px}.fig-head > div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.fig-head h3{font:700 19px/1.2 var(--display);letter-spacing:-.045em;margin:0;color:#f5f5f0}.fig-head p{margin:0;font-size:13px;line-height:1.5;color:#c9d1cb}.fig-head .k-accent{color:#baf36a}.fig-head .k-link{color:#7fb3d0}
+    .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.decision{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.decision b{font:11px var(--mono);color:#758177;text-transform:uppercase;letter-spacing:.06em}.decision h3{font:700 17px/1.3 var(--display);letter-spacing:-.03em;margin:10px 0 8px}.decision p{font-size:13px;line-height:1.65;color:#36443b;margin:0}code{font:12px var(--mono);color:var(--soft)}
+    .result{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:26px}.interp{padding-top:4px;border-top:2px solid var(--accent)}.interp .label{display:block;color:#567543;margin-top:12px}.interp h3{font:700 18px/1.25 var(--display);letter-spacing:-.035em;margin:10px 0 8px}.interp p{font-size:13px;line-height:1.65;color:#59665d;margin:0}.result .evaluation{margin-bottom:0}.result.input{background:#edf1e9;padding:18px 18px 18px 0;margin-bottom:34px}.result.input .interp{border-top-color:#9aa59c;padding-left:18px}.result.input .interp .label{color:#59665d}.result.input .evaluation{background:#f5f5f0;border-style:dashed;border-color:#b9c3b8}.result.input .evaluation caption{background:transparent;color:#35443a}.result.input .evaluation thead th{background:transparent}.result.input .evaluation td,.result.input .evaluation th{border-bottom-color:#dfe4dd}
+    .evaluation{overflow-x:auto;border:1px solid var(--line);background:#fff;margin-bottom:22px}.evaluation table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.evaluation caption{caption-side:top;text-align:left;padding:12px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf7}.evaluation th,.evaluation td{padding:9px 12px;border-bottom:1px solid #eef1ec;white-space:nowrap}.evaluation thead th{font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#708075;background:#f7f8f4}.evaluation tbody th{font-weight:600;color:#35443a}.evaluation td{font-variant-numeric:tabular-nums;color:#35443a}.evaluation td.ds{font:11px var(--mono);color:#68746d}.evaluation td.na{color:#b4bcb5}.evaluation td.best{font-weight:700;color:var(--accent)}.evaluation tr.group-start th,.evaluation tr.group-start td{border-top:1px solid #dfe4dd}
+    .bullets{list-style:none;padding:0;margin:0;display:grid;gap:9px}.bullets li{position:relative;padding-left:17px;font-size:13px;line-height:1.6;color:#35443a}.bullets li:before{content:"↗";position:absolute;left:0;top:0;color:#669147}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tag{font:10px var(--mono);border:1px solid #dce2da;border-radius:4px;padding:6px 8px;color:#56645a;background:#fff}
+    .footer{border-top:1px solid var(--line);padding:28px 0 35px;display:flex;justify-content:space-between;align-items:center;color:#68746d;font:11px var(--mono)}.footer a{text-decoration:none;color:var(--ink)}.footer a:hover{color:#59843c}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:60px 0 44px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.slices,.decisions,.result{grid-template-columns:1fr}.result{gap:14px}.result.input{padding:14px}.result.input .interp{padding-left:0}.section-head{flex-direction:column;align-items:start;gap:14px}.fig-head{align-items:start;gap:10px;padding:9px 12px}.fig-head > div{display:block}.fig-head h3{font-size:17px}.fig-head p{margin-top:2px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.nav a.hide-sm{display:none}.hero h1{font-size:42px}.footer{gap:16px;align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html" aria-label="Yee, back to the portfolio">yeechern<span>.</span></a>
+    <nav class="nav" aria-label="Page navigation">
+      <a class="hide-sm" href="#architecture">Architecture</a><a class="hide-sm" href="#evaluation">Evaluation</a>
+      <a class="contact-link" href="../index.html#projects">← All projects</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title" style="margin:0">
+      <div>
+        <div class="eyebrow">Project 02 · Model serving &amp; observability</div>
+        <h1 id="title">Churn prediction, <em>from grid to endpoint.</em></h1>
+        <p class="hero-copy">A telco churn model taken past the notebook. Every pipeline in a 248-run grid is tracked in MLflow on DAGsHub; the registered champion is pulled by alias into a FastAPI service on EC2, validated against the schema it was trained on, and watched by Prometheus alerts.</p>
+      </div>
+      <aside class="hero-side">
+        <p><b>Stack</b>scikit-learn · MLflow (DAGsHub) · FastAPI · Docker · Nginx · Prometheus · Grafana · Alertmanager</p>
+        <p><b>Data</b>Kaggle Telco Customer Churn · 7,032 customers · 26.6% churn</p>
+        <p><b>Deploy</b>GitHub Actions → Docker Hub → AWS EC2</p>
+      </aside>
+    </section>
+
+    <div class="note"><b>Status</b><span>All scores are validation-set results from the DAGsHub MLflow experiment, one run per configuration. The registered champion has no test-set metrics logged yet, and it is not the grid's best run (see Evaluation). The API currently serves at a fixed 0.5 threshold.</span></div>
+
+    <section aria-labelledby="slices-title">
+      <div class="section-head"><div><div class="section-kicker">01 / What it does</div><h2 id="slices-title">Three stages, one contract</h2></div><p>Preprocessing, training and serving share one file, <code>schema.json</code>, so the API accepts exactly the features the model was trained on.</p></div>
+      <div class="slices">
+        <div class="slice"><span class="label">Data · versioned splits</span><h3>Every preprocess run is a new version</h3><p><code>preprocess-data</code> writes <code>data/processed/vN/</code>: train, validation and test CSVs plus a schema with dtypes, allowed category values and the ordinal / nominal split. The test split is stratified on churn.</p></div>
+        <div class="slice"><span class="label">Training · experiment grid</span><h3>One MLflow run per pipeline</h3><p>Four model families × two scalers × three categorical encodings × hyperparameters. Each run logs the sklearn pipeline, the dataset, the schema and metrics at three thresholds: 0.5, best-F1 and best-recall.</p></div>
+        <div class="slice"><span class="label">Serving · monitored API</span><h3>Champion in, metrics out</h3><p>FastAPI resolves the <code>@champion</code> alias at startup and serves <code>/predict</code> behind Nginx. Middleware feeds Prometheus; four alert rules route through Alertmanager to email and Telegram.</p></div>
+      </div>
+    </section>
+
+    <section id="architecture" aria-labelledby="arch-title">
+      <div class="section-head"><div><div class="section-kicker">02 / Architecture</div><h2 id="arch-title">How a model reaches the endpoint</h2></div><p>Training runs locally with <code>uv</code>; everything on EC2 runs in Docker Compose. CI tests, builds the image and deploys over SSH on every push to <code>main</code>.</p></div>
+      <figure class="fig">
+        <figcaption class="fig-head"><span class="fig-no">Fig. 01</span><div><h3>System overview</h3><p>The <b class="k-accent">green</b> path loads the champion and its schema; <b class="k-link">blue</b> is client traffic.</p></div></figcaption>
+        <div class="diagram"><svg viewBox="0 36 1280 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">The champion model carries its own contract</title>
+        <desc id="architecture-desc">Architecture of the churn prediction system: Kaggle data is preprocessed into a versioned split with a schema, a grid of scikit-learn pipelines is logged to MLflow on DAGsHub, and the champion model and its schema are loaded by a FastAPI service on EC2 behind Nginx, deployed by GitHub Actions and monitored by Prometheus, Grafana and Alertmanager.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#66726b"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#477c2a"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f5f7a"/></marker>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(23,37,31,0.10)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f0"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <rect x="56" y="72" width="504" height="120" rx="8" fill="rgba(23,37,31,0.02)" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <rect x="72" y="75" width="160" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="152" y="86" fill="#59665d" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TRAINING · LOCAL UV</text>
+        <rect x="304" y="304" width="864" height="280" rx="8" fill="rgba(23,37,31,0.02)" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <rect x="320" y="307" width="196" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="418" y="318" fill="#59665d" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">AWS EC2 · DOCKER COMPOSE</text>
+        <path d="M 256,136 H 360" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 536,136 H 640" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 728,168 V 336" fill="none" stroke="#477c2a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <path d="M 960,136 H 888 Q 880,136 880,144 V 348 Q 880,356 872,356 H 816" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 232,368 H 336" fill="none" stroke="#2f5f7a" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <path d="M 512,368 H 640" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 960,380 H 816" fill="none" stroke="#66726b" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path d="M 1048,400 V 488" fill="none" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="266" y="114" width="84" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="308" y="125" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCHEMA.JSON</text>
+        <rect x="556" y="114" width="64" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="588" y="125" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LOG RUNS</text>
+        <rect x="648" y="229" width="72" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="684" y="240" fill="#477c2a" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">@CHAMPION</text>
+        <rect x="888" y="229" width="92" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="934" y="240" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DEPLOY IMAGE</text>
+        <rect x="252" y="346" width="64" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="284" y="357" fill="#2f5f7a" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTP :80</text>
+        <rect x="528" y="346" width="96" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="576" y="357" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">/API/ → :8000</text>
+        <rect x="842" y="386" width="92" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="888" y="397" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCRAPE :8000</text>
+        <rect x="1056" y="437" width="96" height="14" rx="2" fill="#f5f5f0"/>
+        <text x="1104" y="448" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FIRING ALERTS</text>
+        <rect x="80" y="104" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="80" y="104" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="88" y="112" width="40" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="108" y="123" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+        <text x="168" y="144" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Download + preprocess</text>
+        <text x="168" y="158" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">Kaggle CSV → vN split</text>
+        <rect x="360" y="104" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="360" y="104" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="368" y="112" width="48" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="392" y="123" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TRAIN</text>
+        <text x="448" y="144" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Experiment grid</text>
+        <text x="448" y="158" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">4 models × scaler × enc</text>
+        <rect x="640" y="104" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="640" y="104" width="176" height="64" rx="6" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <rect x="648" y="112" width="52" height="14" rx="2" fill="transparent" stroke="rgba(71,124,42,0.50)" stroke-width="0.8"/>
+        <text x="674" y="123" fill="#477c2a" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MLFLOW</text>
+        <text x="728" y="144" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Model registry</text>
+        <text x="728" y="158" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">DAGsHub · @champion</text>
+        <rect x="960" y="104" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="960" y="104" width="176" height="64" rx="6" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <rect x="968" y="112" width="48" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.22)" stroke-width="0.8"/>
+        <text x="992" y="123" fill="#59665d" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CI/CD</text>
+        <text x="1048" y="144" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">GitHub Actions</text>
+        <text x="1048" y="158" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">pytest → Docker Hub → SSH</text>
+        <rect x="56" y="336" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="56" y="336" width="176" height="64" rx="6" fill="rgba(102,114,107,0.10)" stroke="#59665d" stroke-width="1"/>
+        <rect x="64" y="344" width="40" height="14" rx="2" fill="transparent" stroke="rgba(89,102,93,0.40)" stroke-width="0.8"/>
+        <text x="84" y="355" fill="#59665d" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+        <text x="144" y="376" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Client</text>
+        <text x="144" y="390" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">POST /api/predict</text>
+        <rect x="336" y="336" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="336" y="336" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="344" y="344" width="48" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="368" y="355" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PROXY</text>
+        <text x="424" y="376" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Nginx</text>
+        <text x="424" y="390" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">reverse proxy · :80</text>
+        <rect x="640" y="336" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="640" y="336" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="648" y="344" width="32" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="664" y="355" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+        <text x="728" y="376" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">FastAPI</text>
+        <text x="728" y="390" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">/predict · /metrics</text>
+        <rect x="960" y="336" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="960" y="336" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="968" y="344" width="60" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="998" y="355" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MONITOR</text>
+        <text x="1048" y="376" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Prometheus + Grafana</text>
+        <text x="1048" y="390" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">4 alert rules · 15d</text>
+        <rect x="960" y="488" width="176" height="64" rx="6" fill="#f5f5f0"/>
+        <rect x="960" y="488" width="176" height="64" rx="6" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <rect x="968" y="496" width="52" height="14" rx="2" fill="transparent" stroke="rgba(23,37,31,0.40)" stroke-width="0.8"/>
+        <text x="994" y="507" fill="#17251f" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ALERTS</text>
+        <text x="1048" y="528" fill="#17251f" font-size="12" font-weight="600" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">Alertmanager</text>
+        <text x="1048" y="542" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" text-anchor="middle">email · Telegram</text>
+        <path d="M 704,404 V 468" fill="none" stroke="rgba(23,37,31,0.30)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="704" cy="404" r="2" fill="#66726b"/>
+        <text x="704" y="492" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">At startup the API builds its request</text>
+        <text x="704" y="512" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">model from the champion run's schema.json:</text>
+        <text x="704" y="532" fill="#66726b" font-size="14" font-style="italic" font-family="'DM Sans', system-ui, sans-serif" text-anchor="middle">categories become enums.</text>
+        <g transform="translate(0,-48)"><line x1="44" y1="656" x2="1236" y2="656" stroke="rgba(23,37,31,0.10)" stroke-width="0.8"/>
+        <text x="44" y="676" fill="#66726b" font-size="10" font-family="'DM Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="124" y="668" width="14" height="10" rx="2" fill="rgba(71,124,42,0.08)" stroke="#477c2a" stroke-width="1"/>
+        <text x="144" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Focal: model registry</text>
+        <rect x="292" y="668" width="14" height="10" rx="2" fill="#ffffff" stroke="#17251f" stroke-width="1"/>
+        <text x="312" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Pipeline / service</text>
+        <rect x="444" y="668" width="14" height="10" rx="2" fill="rgba(23,37,31,0.03)" stroke="rgba(23,37,31,0.30)" stroke-width="1"/>
+        <text x="464" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">External service</text>
+        <rect x="584" y="668" width="14" height="10" rx="2" fill="rgba(102,114,107,0.10)" stroke="#59665d" stroke-width="1"/>
+        <text x="604" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">User-facing</text>
+        <line x1="692" y1="673" x2="720" y2="673" stroke="#477c2a" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="726" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Champion load</text>
+        <line x1="826" y1="673" x2="854" y2="673" stroke="#2f5f7a" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="860" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">HTTP request</text>
+        <line x1="956" y1="673" x2="984" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="990" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Call / handoff</text>
+        <line x1="1098" y1="673" x2="1126" y2="673" stroke="#66726b" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="1132" y="676" fill="#66726b" font-size="11" font-family="'DM Sans', system-ui, sans-serif">Scrape (pull)</text>
+        </g></svg></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="decisions-title">
+      <div class="section-head"><div><div class="section-kicker">03 / Design decisions</div><h2 id="decisions-title">Contracts between the stages</h2></div><p>Each stage hands the next one an artifact or a name, never a copied file. These four choices hold the pieces together.</p></div>
+      <div class="decisions">
+        <div class="decision"><b>Schema</b><h3>The request model is generated, not hand-written</h3><p>The API downloads the champion run's <code>schema.json</code> and builds a Pydantic model from it: categorical fields become Enums. A value the model never saw is rejected at validation instead of reaching the pipeline.</p></div>
+        <div class="decision"><b>Registry</b><h3>Promotion is moving an alias</h3><p>The service loads <code>models:/…@champion</code> at startup, retrying 10 times before it fails. Promoting a model means moving the alias and restarting the container, with no image rebuild.</p></div>
+        <div class="decision"><b>Threshold</b><h3>Probabilities from the model, the cut in the API</h3><p>The pyfunc predicts with <code>predict_proba</code>, and the API applies the threshold stored in the schema. Each run records three candidate thresholds so the trade-off is visible before one is served.</p></div>
+        <div class="decision"><b>Monitoring</b><h3>Metric names are the alert contract</h3><p><code>http_requests_total</code>, request latency and startup time feed recording and alert rules for latency, error rate, request rate and slow initialization. Renaming a metric means updating those rules.</p></div>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="eval-title">
+      <div class="section-head"><div><div class="section-kicker">04 / Evaluation</div><h2 id="eval-title">Validation results</h2></div><p>Pulled from the DAGsHub MLflow experiment: 248 runs on dataset v4. <b>Bold</b> marks the best value per column.</p></div>
+      <div class="result input"><div class="interp"><span class="label">Input · dataset v4</span><h3>7,032 customers, 20 features</h3><p>3 numerical and 17 categorical features. The churn rate is 0.266 in every split, so a model that always says "no churn" scores 0.734 accuracy: accuracy alone says little here.</p></div><div class="evaluation"><table><caption>Splits written by preprocess-data (data/processed/v4)</caption><thead><tr><th scope="col">split</th><th scope="col">rows</th><th scope="col">churn rate</th><th scope="col">used for</th></tr></thead><tbody><tr><th scope="row">train</th><td>4,500</td><td>0.266</td><td>fitting every pipeline</td></tr><tr><th scope="row">validation</th><td>1,125</td><td>0.266</td><td>thresholds, metrics, model ranking</td></tr><tr><th scope="row">test</th><td>1,407</td><td>0.266</td><td>held out · not yet scored for the champion</td></tr><tr class="group-start"><th scope="row">total</th><td><b>7,032</b></td><td>0.266</td><td></td></tr></tbody></table></div></div>
+      <div class="result"><div class="interp"><span class="label">Reading · model families</span><h3>The champion is not the grid's best run</h3><p>Logistic regression has the best validation F1 (0.638 at a 0.33 threshold). The registered champion, a KNN, scores 0.547 and ranks 222nd of 248. Registration sorts on the metric name without its <code>val_</code> prefix, so the sort key does not exist and the pick is effectively arbitrary.</p></div><div class="evaluation"><table><caption>Best run per model family on validation F1, at each run's F1-tuned threshold</caption><thead><tr><th scope="col">model</th><th scope="col">encoding</th><th scope="col">runs</th><th scope="col">threshold</th><th scope="col">F1</th><th scope="col">recall</th><th scope="col">precision</th><th scope="col">accuracy</th></tr></thead><tbody><tr><th scope="row">LogisticRegression</th><td class="ds">all ordinal</td><td>68</td><td>0.33</td><td class="best">0.638</td><td>0.769</td><td>0.545</td><td>0.768</td></tr><tr><th scope="row">SVC</th><td class="ds">all one-hot</td><td>36</td><td>0.18</td><td>0.629</td><td class="best">0.776</td><td>0.528</td><td>0.756</td></tr><tr><th scope="row">KNeighbors</th><td class="ds">all one-hot</td><td>48</td><td>0.34</td><td>0.601</td><td>0.722</td><td>0.514</td><td>0.745</td></tr><tr><th scope="row">RandomForest</th><td class="ds">all one-hot</td><td>96</td><td>0.39</td><td>0.601</td><td>0.629</td><td class="best">0.575</td><td class="best">0.778</td></tr><tr class="group-start"><th scope="row">KNeighbors · champion</th><td class="ds">mixed</td><td class="na">–</td><td>0.34</td><td>0.547</td><td>0.652</td><td>0.471</td><td>0.713</td></tr></tbody></table></div></div>
+      <div class="result"><div class="interp"><span class="label">Reading · thresholds</span><h3>The threshold moves recall more than the model does</h3><p>For the served champion, dropping the threshold from 0.50 to 0.10 lifts recall from 0.518 to 0.863 while accuracy falls from 0.755 to 0.599. The tuned thresholds are logged but not yet written to the served schema, so production uses 0.50.</p></div><div class="evaluation"><table><caption>Served champion (KNN, k=12, distance-weighted) at its three logged thresholds</caption><thead><tr><th scope="col">threshold</th><th scope="col">value</th><th scope="col">F1</th><th scope="col">recall</th><th scope="col">precision</th><th scope="col">accuracy</th></tr></thead><tbody><tr><th scope="row">default · served</th><td>0.50</td><td>0.529</td><td>0.518</td><td class="best">0.540</td><td class="best">0.755</td></tr><tr><th scope="row">best F1</th><td>0.34</td><td class="best">0.547</td><td>0.652</td><td>0.471</td><td>0.713</td></tr><tr><th scope="row">best recall</th><td>0.10</td><td>0.534</td><td class="best">0.863</td><td>0.386</td><td>0.599</td></tr><tr class="group-start"><th scope="row">test set</th><td class="na">–</td><td class="na">not run</td><td class="na">not run</td><td class="na">not run</td><td class="na">not run</td></tr></tbody></table></div></div>
+      <ul class="bullets">
+        <li>One run per configuration on one fixed split, with no repeated seeds or cross-validation; thresholds are tuned on the same validation set they are scored on, so these numbers are optimistic.</li>
+      </ul>
+      <div class="tags"><span class="tag">F1 · recall · precision · accuracy (positive class = churn)</span><span class="tag">best F1 / best recall = threshold tuned on validation</span><span class="tag">source: DAGsHub MLflow · dataset v4</span></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 Yee · Project portfolio</span><a href="../index.html#projects">← Back to all projects</a></footer>
+</body>
+</html>

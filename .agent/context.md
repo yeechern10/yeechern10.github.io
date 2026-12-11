@@ -38,8 +38,9 @@ There are no automated tests. Before shipping a change:
 
 - `index.html` lists 3 projects:
   1. tellme — News-to-Event Intelligence (detail page `projects/tellme.html`, GitHub link, PNG figure `assets/tellme-architecture.png`)
-  2. Customer Churn Prediction System (external GitHub and MLflow links, PNG figure)
+  2. Customer Churn Prediction System (detail page `projects/churn-detection.html`, GitHub and MLflow links, PNG figure `assets/churn-detection-architecture.png`)
   3. AI Customer Service Agent (detail page `projects/ai-service.html`)
-- Detail pages: `projects/ai-service.html` (the reference implementation of the house style) and `projects/tellme.html`.
+- Detail pages: `projects/ai-service.html` (the reference implementation of the house style), `projects/tellme.html` and `projects/churn-detection.html`.
 - The tellme diagram's source is `tellme-architecture.html` in the tellme repo, not in this repo.
-- Unreferenced assets: `assets/customer-churn-architecture.html` (older standalone diagram in a different style) `assets/stock-mlops.png` and `assets/news-event-pipeline.png` (the old tellme card image).
+- The churn diagram's source is `docs/diagrams/architecture.html` in the churn_detection repo.
+- Unreferenced assets: `assets/customer-churn-architecture.html` (older standalone diagram in a different style), `assets/churn-mlops.png` (the old churn card image, shows a SageMaker route the repo doesn't have), `assets/stock-mlops.png` and `assets/news-event-pipeline.png` (the old tellme card image).

@@ -76,29 +76,29 @@
         <div class="project-copy">
           <div class="project-top"><span class="project-number">02 — Customer analytics</span><span class="project-type">Model serving & observability</span></div>
           <h3>Customer Churn Prediction System</h3>
-          <p class="summary">A churn modeling workflow extended into a deployable inference service, with experiment tracking, model versioning, monitoring, and two AWS deployment paths.</p>
+          <p class="summary">A churn modeling workflow extended into a deployable inference service, with experiment tracking, model versioning, monitoring, and CI/CD deployment to AWS EC2.</p>
           <div class="evaluation">
-            <table aria-label="Churn model evaluation results">
-              <thead><tr><th scope="col">Evaluation</th><th scope="col">Recall</th><th scope="col">Accuracy</th></tr></thead>
+            <table aria-label="Churn model validation results">
+              <thead><tr><th scope="col">Validation · dataset v4</th><th scope="col">Recall</th><th scope="col">Accuracy</th><th scope="col">F1</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Original result · threshold 0.5</th><td>0.62</td><td>0.75</td></tr>
-                <tr><th scope="row">F1-threshold optimized</th><td>0.82</td><td>0.72</td></tr>
-                <tr><th scope="row">Peers’ best · Kaggle</th><td>0.54</td><td>0.83</td></tr>
+                <tr><th scope="row">Champion · served, threshold 0.50</th><td>0.518</td><td>0.755</td><td>0.529</td></tr>
+                <tr><th scope="row">Champion · F1-tuned, threshold 0.34</th><td>0.652</td><td>0.713</td><td>0.547</td></tr>
+                <tr><th scope="row">Best grid run · LogisticRegression</th><td>0.769</td><td>0.768</td><td>0.638</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="metric-note">The F1-optimized threshold increases recall while slightly reducing accuracy. Kaggle peer result is a public experiment benchmark.</p>
+          <p class="metric-note">Validation set, one run per configuration; no test-set scores are logged yet. The registered champion is not the grid's best run, and the API serves at 0.50.</p>
           <h4>Engineering highlights</h4>
           <ul class="bullets">
-            <li>Tracks experiments and model versions in MLflow, with Champion / Latest fallback.</li>
+            <li>Tracks a 248-run grid of scikit-learn pipelines in MLflow on DAGsHub and serves the registered model by its @champion alias.</li>
             <li>Serves probability-based predictions through FastAPI and generates request schemas from training metadata.</li>
-            <li>Monitors service and infrastructure metrics with Prometheus and Grafana; routes alerts through Alertmanager.</li>
-            <li>Uses Nginx as a reverse proxy and describes EC2 and SageMaker deployment paths.</li>
+            <li>Monitors request latency, error rate and request rate with Prometheus and Grafana; routes alerts through Alertmanager to email and Telegram.</li>
+            <li>Deploys to AWS EC2 behind Nginx: GitHub Actions runs the tests, builds the Docker image and deploys over SSH.</li>
           </ul>
           <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">MLflow</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">AWS</span></div>
-          <div class="project-links"><a href="https://github.com/yeechern10/churn_detection" target="_blank" rel="noreferrer">GitHub repository ↗</a><a href="https://dagshub.com/yeeislazy/churn_detection.mlflow/" target="_blank" rel="noreferrer">MLflow tracking ↗</a></div>
+          <div class="project-links"><a href="projects/churn-detection.html">Project details →</a><a href="https://github.com/yeechern10/churn_detection" target="_blank" rel="noreferrer">GitHub repository ↗</a><a href="https://dagshub.com/yeeislazy/churn_detection.mlflow/" target="_blank" rel="noreferrer">MLflow tracking ↗</a></div>
         </div>
-        <figure class="visual"><img src="assets/churn-mlops.png" alt="Architecture diagram showing local model training, model artifact packaging, SageMaker and EC2 deployment, inference, and monitoring" loading="lazy"><figcaption>Deployment overview · one trained model, two routes: a SageMaker endpoint or FastAPI on EC2.</figcaption></figure>
+        <figure class="visual"><img src="assets/churn-detection-architecture.png" alt="Architecture diagram: local preprocessing and an experiment grid log runs to an MLflow registry on DAGsHub; FastAPI on EC2 loads the champion model and its schema, sits behind Nginx, is deployed by GitHub Actions and is monitored by Prometheus, Grafana and Alertmanager" loading="lazy"><figcaption>System overview · the champion model and its schema flow from the MLflow registry into FastAPI on EC2.</figcaption></figure>
       </article>
 
       <article class="project">
