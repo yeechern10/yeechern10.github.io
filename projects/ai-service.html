@@ -18,14 +18,14 @@
     .note{display:flex;gap:12px;padding:16px 18px;border:1px solid var(--line);background:#edf1e9;font-size:13px;line-height:1.65;color:#35443a}.note b{font:11px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#567543;white-space:nowrap;padding-top:2px}
     section{margin:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:22px}.section-kicker{color:#718076;margin-bottom:10px}.section-head h2{font:600 33px/1.1 var(--display);letter-spacing:-.055em;margin:0}.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
     .slices{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:14px}.slice{background:#fafaf7;border:1px solid var(--line);padding:22px 24px}.slice .label{color:#567543}.slice h3{font:700 20px/1.2 var(--display);letter-spacing:-.04em;margin:12px 0 10px}.slice p{font-size:13px;line-height:1.65;color:#59665d;margin:0}
-    .diagram{border:1px solid var(--line);background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain}.diagram svg{display:block;width:100%;min-width:1100px;height:auto}.diagram + .caption{font:10px/1.5 var(--mono);color:#68776b;margin:10px 0 0}.diagram-gap{height:28px}
+    .diagram{border:1px solid var(--line);background:var(--paper);overflow-x:auto;overscroll-behavior-x:contain}.diagram svg{display:block;width:100%;min-width:1100px;height:auto}.diagram-gap{height:36px}.fig{margin:0}.fig .diagram{border-top:0}.fig-head{display:flex;align-items:center;gap:20px;background:var(--ink);color:#f5f5f0;padding:16px 22px;border:1px solid var(--ink)}.fig-no{flex:none;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#17251f;background:#baf36a;padding:5px 9px;border-radius:4px}.fig-head h3{font:700 24px/1.15 var(--display);letter-spacing:-.045em;margin:0;color:#f5f5f0}.fig-head p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#c9d1cb}.fig-head .k-accent{color:#baf36a}.fig-head .k-link{color:#7fb3d0}
     .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}.decision{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.decision b{font:11px var(--mono);color:#758177;text-transform:uppercase;letter-spacing:.06em}.decision h3{font:700 17px/1.3 var(--display);letter-spacing:-.03em;margin:10px 0 8px}.decision p{font-size:13px;line-height:1.65;color:#36443b;margin:0}code{font:12px var(--mono);color:var(--soft)}
     .result{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:26px}.interp{padding-top:4px;border-top:2px solid var(--accent)}.interp .label{display:block;color:#567543;margin-top:12px}.interp h3{font:700 18px/1.25 var(--display);letter-spacing:-.035em;margin:10px 0 8px}.interp p{font-size:13px;line-height:1.65;color:#59665d;margin:0}.result .evaluation{margin-bottom:0}.result.input{background:#edf1e9;padding:18px 18px 18px 0;margin-bottom:34px}.result.input .interp{border-top-color:#9aa59c;padding-left:18px}.result.input .interp .label{color:#59665d}.result.input .evaluation{background:#f5f5f0;border-style:dashed;border-color:#b9c3b8}.result.input .evaluation caption{background:transparent;color:#35443a}.result.input .evaluation thead th{background:transparent}.result.input .evaluation td,.result.input .evaluation th{border-bottom-color:#dfe4dd}
     .evaluation{overflow-x:auto;border:1px solid var(--line);background:#fff;margin-bottom:22px}.evaluation table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.evaluation caption{caption-side:top;text-align:left;padding:12px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf7}.evaluation th,.evaluation td{padding:9px 12px;border-bottom:1px solid #eef1ec;white-space:nowrap}.evaluation thead th{font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#708075;background:#f7f8f4}.evaluation tbody th{font-weight:600;color:#35443a}.evaluation td{font-variant-numeric:tabular-nums;color:#35443a}.evaluation td.ds{font:11px var(--mono);color:#68746d}.evaluation td.na{color:#b4bcb5}.evaluation td.best{font-weight:700;color:var(--accent)}.evaluation tr.group-start th,.evaluation tr.group-start td{border-top:1px solid #dfe4dd}
     .bullets{list-style:none;padding:0;margin:0;display:grid;gap:9px}.bullets li{position:relative;padding-left:17px;font-size:13px;line-height:1.6;color:#35443a}.bullets li:before{content:"↗";position:absolute;left:0;top:0;color:#669147}
     .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.tag{font:10px var(--mono);border:1px solid #dce2da;border-radius:4px;padding:6px 8px;color:#56645a;background:#fff}
     .footer{border-top:1px solid var(--line);padding:28px 0 35px;display:flex;justify-content:space-between;align-items:center;color:#68746d;font:11px var(--mono)}.footer a{text-decoration:none;color:var(--ink)}.footer a:hover{color:#59843c}
-    @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:60px 0 44px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.slices,.decisions,.result{grid-template-columns:1fr}.result{gap:14px}.result.input{padding:14px}.result.input .interp{padding-left:0}.section-head{flex-direction:column;align-items:start;gap:14px}}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding:60px 0 44px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.slices,.decisions,.result{grid-template-columns:1fr}.result{gap:14px}.result.input{padding:14px}.result.input .interp{padding-left:0}.section-head{flex-direction:column;align-items:start;gap:14px}.fig-head{flex-direction:column;align-items:start;gap:10px;padding:14px 16px}.fig-head h3{font-size:20px}}
     @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.nav a.hide-sm{display:none}.hero h1{font-size:42px}.footer{gap:16px;align-items:flex-start;flex-direction:column}}
   </style>
 </head>
@@ -64,7 +64,9 @@
 
     <section id="architecture" aria-labelledby="arch-title">
       <div class="section-head"><div><div class="section-kicker">02 / Architecture</div><h2 id="arch-title">How a turn flows</h2></div><p>Every dependency is injected through one <code>build_graph(...)</code> seam, so tests run the whole graph with fake LLMs and stub services.</p></div>
-      <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+      <figure class="fig">
+        <figcaption class="fig-head"><span class="fig-no">Fig. 01</span><div><h3>System overview</h3><p>The <b class="k-accent">green</b> path is the refund money path; <b class="k-link">blue</b> is the external LLM API.</p></div></figcaption>
+        <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
         <title id="architecture-title">One LangGraph graph, three slices</title>
         <desc id="architecture-desc">Architecture of the AI customer-service demo: a Gradio UI feeds one LangGraph graph whose router sends turns to policy Q&amp;A, an order agent or the refund workflow, backed by DeepSeek and a Postgres database with olist and app schemas.</desc>
         <defs>
@@ -175,9 +177,11 @@
         <line x1="872" y1="673" x2="900" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#arrow)"/>
         <text x="908" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Call / query</text>
       </svg></div>
-      <p class="caption">System overview · the green path is the refund money path; blue is the external LLM API.</p>
+      </figure>
       <div class="diagram-gap"></div>
-      <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="refund-workflow-title refund-workflow-desc">
+      <figure class="fig">
+        <figcaption class="fig-head"><span class="fig-no">Fig. 02</span><div><h3>Refund workflow</h3><p>Every exit ends in a templated reply; execution is reachable only through the confirmed edge.</p></div></figcaption>
+        <div class="diagram"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="refund-workflow-title refund-workflow-desc">
         <title id="refund-workflow-title">Refund workflow: consent before execution</title>
         <desc id="refund-workflow-desc">Flowchart of the simulated refund workflow: collect, order lookup, policy retrieval and a code-based eligibility check lead to an interrupt for user consent, and only a confirmed request reaches the idempotent execute step; every other outcome ends in a templated reply.</desc>
         <defs>
@@ -278,7 +282,7 @@
         <line x1="588" y1="673" x2="616" y2="673" stroke="#66726b" stroke-width="1.2" marker-end="url(#rf-arrow)"/>
         <text x="624" y="676" fill="#66726b" font-size="8.5" font-family="'DM Sans', system-ui, sans-serif">Transition</text>
       </svg></div>
-      <p class="caption">Refund workflow detail · every exit ends in a templated reply; execution is reachable only through the confirmed edge.</p>
+      </figure>
     </section>
 
     <section aria-labelledby="decisions-title">

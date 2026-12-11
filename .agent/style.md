@@ -108,7 +108,11 @@ Mono is only for labels and technical strings, never for body text.
 2. Hero: eyebrow `Project NN · type`, H1 with one `<em>` phrase, a 2–3 sentence summary, and the side panel.
 3. `.note` with honesty or scope caveats.
 4. `01 / What it does`: `.slices`, three cards.
-5. `02 / Architecture`: inline SVG diagrams in `.diagram` (bordered, `overflow-x:auto`, SVG `min-width:1100px`), each followed by a 10px mono caption.
+5. `02 / Architecture`: each diagram is a `<figure class="fig">` with its title bar on top, then the inline SVG in `.diagram` (bordered, `overflow-x:auto`, SVG `min-width:1100px`).
+   - The title bar is `figcaption.fig-head`, a dark `--ink` band.
+   - It holds a lime (`#baf36a`) mono badge "Fig. NN", a 24px Manrope 700 title in paper, and a one-line 13px note in `#c9d1cb`.
+   - When the note names arrow colours, colour those words to match: green `#baf36a`, blue `#7fb3d0`.
+   - This is the only dark element on the page, so it's what draws the eye to the diagrams. Don't reuse it elsewhere.
 6. `03 / Design decisions`: `.decisions` with four cells.
 7. `04 / Evaluation`: `.result` blocks (reading + table), then one short bullet of caveats, then glossary tags.
 8. Footer with "← Back to all projects".
