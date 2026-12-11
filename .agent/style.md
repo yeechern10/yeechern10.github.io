@@ -127,8 +127,18 @@ Diagrams are made with the **diagram-design** skill using the saved **`portfolio
   - viewBox `0 0 1280 720` (doc-wide), on dotted paper `#f5f5f0`.
   - Zones are `#edf1e9`-ish panels, each with a 7–8px mono uppercase label (e.g. `LANGGRAPH · ONE GRAPH`).
 - **Text:**
-  - Node names: DM Sans 600, 12px.
-  - Sublabels, tags and arrow labels: DM Mono 7–9px. Arrow labels are uppercase and sit on a paper-colored mask with a gap from the line.
+  - **Minimum font size: 10 SVG units for every label in a 1280-wide diagram; legend labels in DM Sans: 11.** This is a hard floor; no text is smaller.
+    - A 1280-unit diagram renders at about 1150px wide on a detail page, or 0.9×, so 10 units shows as about 9px. Below that, mono labels blur.
+    - DM Sans looks smaller than DM Mono at the same size (about 0.52em advance against 0.62em), so the sans legend gets one unit more.
+    - Page HTML has its own floor of 10px, which covers mono tags, table headers and captions.
+    - If a label doesn't fit at the floor, widen its box or mask, or shorten the text. Never shrink the type. For example, `ON CONFLICT DO NOTHING` became `idempotent INSERT` to fit a 136-wide node.
+  - Node names: DM Sans 600, 12.
+  - Sublabels, type tags and arrow labels: DM Mono 10.
+    - Type-tag boxes are 14 tall: text width plus 10, rounded up to a multiple of 4.
+    - Arrow-label masks are 14 tall: text width plus 10.
+    - Arrow labels are uppercase and sit on a paper-colored mask, 6–10 units from their line. A label beside a vertical line keeps its edge nearest the line when it grows.
+  - Zone labels: DM Mono 10, uppercase, tracked .14em, on a paper mask just inside the zone's top-left corner.
+  - Legend: the title "LEGEND" is DM Mono 10; items are DM Sans 11, laid out left to right with a 6-unit gap from swatch to label and 24 units between items.
   - Callouts: DM Sans *italic* 14px in `--muted`, attached with a dashed leader. Two at most.
 - **Node treatments:**
   - Graph or step node: white fill, `--ink` 1px border.
