@@ -110,7 +110,7 @@ Mono is only for labels and technical strings, never for body text.
 4. `01 / What it does`: `.slices`, three cards.
 5. `02 / Architecture`: each diagram is a `<figure class="fig">` with its title bar on top, then the inline SVG in `.diagram` (bordered, `overflow-x:auto`, SVG `min-width:1100px`).
    - The title bar is `figcaption.fig-head`, a dark `--ink` band.
-   - It holds a lime (`#baf36a`) mono badge "Fig. NN", a 24px Manrope 700 title in paper, and a one-line 13px note in `#c9d1cb`.
+   - It holds a lime (`#baf36a`) mono badge "Fig. NN", a 19px Manrope 700 title in paper, and a 13px note on the same line (padding 9px 18px, about 44px tall) in `#c9d1cb`.
    - When the note names arrow colours, colour those words to match: green `#baf36a`, blue `#7fb3d0`.
    - This is the only dark element on the page, so it's what draws the eye to the diagrams. Don't reuse it elsewhere.
 6. `03 / Design decisions`: `.decisions` with four cells.
