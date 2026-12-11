@@ -97,6 +97,10 @@ Mono is only for labels and technical strings, never for body text.
   - Wrap each table in `.result`, a grid `240px minmax(0,1fr)` with a 28px gap, and put an `.interp` block on the left.
   - The `.interp` block has a 2px `--accent` top rule, a mono label "Reading · <table>", an 18px H3 headline that states the finding, and 2–3 sentences with the key numbers.
   - The table carries the data; the reading says what it means.
+- **Input vs result tables:** a table describing the test data (what was measured, not how well) uses `.result.input`, which sets it apart from the result tables:
+  - The whole block sits on a `#edf1e9` panel, and its reading's top rule is grey `#9aa59c`, not green.
+  - The table has a dashed `#b9c3b8` border on paper `#f5f5f0`, and nothing in it is marked as best.
+  - Its label starts with "Input ·"; result readings start with "Reading ·". Put the input block first in the section.
 
 ## 4. Detail page template (`projects/<slug>.html`)
 
