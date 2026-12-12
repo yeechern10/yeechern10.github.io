@@ -112,6 +112,7 @@ Mono is only for labels and technical strings, never for body text.
 
 1. Topbar: brand → `../index.html`; anchors to sections; "← All projects".
 2. Hero: eyebrow `Project NN · type`, H1 with one `<em>` phrase, a 2–3 sentence summary, and the side panel.
+   - The side panel ends with `p.repo-links`: "GitHub repository ↗" (plus any other public project link, e.g. "MLflow tracking ↗"), DM Sans 600 14px in `--ink` with a `#83957d` underline rule, the same as the index hero-side link. Only public repos (hard constraint 5); check the URL returns 200 when logged out.
 3. `.note` with honesty or scope caveats.
 4. `01 / What it does`: `.slices`, three cards.
 5. `02 / Architecture`: each diagram is a `<figure class="fig">` with its title bar on top, then the inline SVG in `.diagram` (bordered, `overflow-x:auto`, SVG `min-width:1100px`).

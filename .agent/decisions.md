@@ -68,3 +68,7 @@ Append new entries at the bottom: date, decision, why. Entries before 2026-12-11
 ### 2026-12-11 — One fill per card, alternating between cards
 - **Decision:** a card's figure inherits the card background (no hairline between text and diagram), and neighbouring cards alternate `#fafaf7` / `#edf1e9`.
 - **Why:** the separate tinted figure panel made the intro and diagram look like two blocks; alternating fills separates projects instead of splitting each one.
+
+### 2026-12-12 — Churn card leads with test recall against public peers
+- **Decision:** the churn card's table shows held-out test scores (champion at 0.33 and 0.50, plus the best public Kaggle peer), and its first highlight compares test recall with peers instead of counting the 248-run grid; the key-numbers strip tile changes the same way (248 runs → test recall 0.556 → 0.746, best peer → tuned champion). The detail page adds validation-vs-test and peer tables; a peer that applied SMOTE to its test set is listed but excluded.
+- **Why:** after the champion moved from KNN to logistic regression, test recall at the F1-tuned threshold went from not measured to 0.746, against 0.52–0.556 for three comparable peers; a run count says less to a reader than a recall comparison. Peer figures are self-reported on their own splits, so both pages say the comparison is indicative.

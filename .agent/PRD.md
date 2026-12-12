@@ -1,6 +1,6 @@
 # Product requirements
 
-Starter draft based on the current site (2026-12-11). Edit freely: goals and audience are inferred from the page copy.
+Starter draft based on the current site (last updated 2026-12-12). Edit freely: goals and audience are inferred from the page copy.
 
 ## Purpose
 
@@ -14,7 +14,8 @@ People assessing ML / MLOps / LLM-systems engineering skill, such as recruiters 
 
 ### Index page (`index.html`)
 - Hero stating the focus (machine learning · MLOps · LLM systems).
-- One card per project, in the order set by the style guide: number + type pill, title, summary, optional small result table, engineering highlights, tags, links, and an architecture figure that opens full-size in a lightbox.
+- A key-numbers strip under the hero: three verified headline results, each linking to its project's evaluation section and kept in sync with it.
+- One card per project, laid out as the style guide sets: number + type pill, title, summary, optional small result table, engineering highlights, tags and links, then a full-width architecture figure that opens full-size in a lightbox.
 - A toolkit section listing tools used across the projects.
 - Links: "Project details →" for internal pages, "GitHub repository ↗" for public repos.
 
@@ -26,16 +27,17 @@ People assessing ML / MLOps / LLM-systems engineering skill, such as recruiters 
 - Readable on desktop and phone widths.
 - Accessible images: descriptive `alt` text; lightbox works with the keyboard (Enter/Space to open, Escape to close).
 - One visual language across pages and diagrams (`.agent/style.md`).
+- Every page has a favicon and link-preview (Open Graph) tags.
 
 ## Current projects
 
 | # | Project | Type | Detail page |
 |---|---|---|---|
-| 01 | tellme — News-to-Event Intelligence | LLM application, agent pipeline | no (GitHub link) |
+| 01 | tellme — News-to-Event Intelligence | LLM application, agent pipeline | `projects/tellme.html` |
 | 02 | Customer Churn Prediction System | Model serving & observability | `projects/churn-detection.html` |
 | 03 | AI Customer Service Agent | LLM agent: RAG, tool calling, HITL | `projects/ai-service.html` |
 
 ## Open questions
 
-- Should project 01 get a detail page?
-- What should happen to the unreferenced `assets/customer-churn-architecture.html` and `assets/stock-mlops.png` (link, redraw in house style, or delete)?
+- What should happen to the unreferenced assets: `assets/customer-churn-architecture.html`, `assets/churn-mlops.png`, `assets/stock-mlops.png` and `assets/news-event-pipeline.png` (link, redraw in house style, or delete)?
+- tellme's evaluation still shows judger scores as "not run". When will a summarized judger baseline exist to fill them in?
