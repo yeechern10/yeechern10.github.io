@@ -5,9 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Instructions for Claude Code
 
 @.agent/context.md - tech stack, hard constraints, runtime details, testing layout and current baselines.
-@.agent/decisions.md - decision log.
-@.agent/PRD.md - product requirements.
-@.agent/style.md - webpages and diagrams style guide.
+`.agent/decisions.md` - decision log. Read when needed: before changing or revisiting a design choice, or when asked why something is the way it is.
+`.agent/PRD.md` - product requirements. Read when needed: before adding or changing a feature, or when scope is unclear.
+`.agent/style.md` - webpages and diagrams style guide. Read when needed: before creating or changing a webpage or diagram.
 
 - If I ask to save this plan, save it in a new file under `.agent/plans/`.
 - When you make a design decision, append an entry to `.agent/decisions.md`.
