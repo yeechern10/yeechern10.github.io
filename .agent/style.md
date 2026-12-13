@@ -95,6 +95,7 @@ Mono is only for labels and technical strings, never for body text.
   - Numbers are tabular and shown to 3 decimals.
 - **Best values:** `td.best` (700 weight, `--accent`) marks the best value per column or row. Nothing is marked when every value ties.
 - **Missing cells:** `td.na` in `#b4bcb5` reading "not run" or "–". Don't leave cells blank.
+- **Excluded rows:** a row kept for transparency but not comparable (e.g. a peer that resampled its test set) uses `tr.excluded`: every cell, including the row header, turns `#b4bcb5` at weight 400, and a 1px `#b4bcb5` line crosses the whole row at mid-height (a `linear-gradient` background on each cell, so the line runs unbroken). Say why in the row label, e.g. `(excluded · SMOTE on test set)`, and never mark its values as best.
 - **Grouped rows:** label the group on its first row only and blank it after. Add `tr.group-start` for a slightly stronger divider.
 - **Keep tables narrow:**
   - Prefer two small tables over one wide one with mostly empty cells.
