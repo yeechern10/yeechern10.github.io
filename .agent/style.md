@@ -179,6 +179,6 @@ Diagrams are made with the **diagram-design** skill using the saved **`portfolio
 ## 6. Voice
 
 - Plain, specific and short. Headlines state a finding ("Near-misses are the open problem"), not a topic.
-- Numbers are written to 3 decimals in tables and quoted with their comparison in prose ("0.273 → 0.909").
+- Numbers are written to 3 decimals in tables and quoted with their comparison in prose ("0.273 → 0.727").
 - State limits and caveats openly: single runs vs repeated means, "not run", demo or simulation labels.
 - Don't link private repositories; visitors would get a 404.
